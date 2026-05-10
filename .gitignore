@@ -1,0 +1,5 @@
+# 111MB single-file build is for AirDrop/Drive use, not for hosting.
+# GitHub Pages serves the folder version (montage.html + media/) instead.
+montage-standalone.html
+
+.DS_Store
