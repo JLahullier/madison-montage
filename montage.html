@@ -11,11 +11,12 @@
   --paper: #fdfcf8;
   --accent: #cc0000;       /* World Class FC red */
   --accent-deep: #7d0000;
+  --ub-blue: #005bbb;      /* University at Buffalo royal blue */
   --jet: #090909;
   --muted: #6b6b6b;
   --rule: #e3ddc9;
 }
-@import url('https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Lora:ital,wght@0,400;0,600;1,400&family=Saira+Condensed:ital,wght@0,700;0,800;1,700;1,800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Anton&family=Caveat:wght@600;700&family=Lora:ital,wght@0,400;0,600;1,400&family=Saira+Condensed:ital,wght@0,700;0,800;1,700;1,800&display=swap');
 body {
   font-family: 'Lora', Georgia, serif;
   background: var(--paper);
@@ -71,6 +72,15 @@ body {
   color: var(--accent);
   text-transform: uppercase;
   margin-bottom: 0.6rem;
+}
+.hero .club-tag .home { color: var(--accent); }
+.hero .club-tag .arrow { color: var(--muted); margin: 0 0.4em; font-style: normal; }
+.hero .club-tag .dest {
+  font-family: 'Anton', 'Arial Narrow', sans-serif;
+  font-style: normal;
+  font-weight: 400;          /* Anton is a single weight */
+  letter-spacing: 0.05em;
+  color: var(--ub-blue);
 }
 .hero h1 {
   font-family: 'Saira Condensed', 'Arial Narrow', sans-serif;
@@ -366,7 +376,7 @@ footer.colophon {
 <body>
   <header class="hero">
     <div class="crest-row"><img class="crest" src="media/wcfc-logo.png" alt=""><span class="crest-arrow" aria-hidden="true">→</span><img class="crest dest" src="media/ub-logo.png" alt=""></div>
-    <p class="club-tag">World Class FC  →  University at Buffalo</p>
+    <p class="club-tag"><span class="home">World Class FC</span><span class="arrow">→</span><span class="dest">University at Buffalo</span></p>
     <h1>Madison <em>Lahullier</em></h1>
     <p class="lead">
       <span>Last day in club colors.</span>
@@ -375,7 +385,7 @@ footer.colophon {
   </header>
   
     <aside class="arc-note">
-      <figure class="arc-photo"><img src="media/beforeandafter.jpeg" alt="With her two best friends · Eight summers apart" loading="lazy"><figcaption>With her two best friends · Eight summers apart</figcaption></figure>
+      <figure class="arc-photo"><img src="media/beforeandafter.jpeg" alt="" loading="lazy"></figure>
       <p class="arc-eyebrow">June 2018  →  June 2026</p>
       <div class="arc-body">
         <p>She pulled on a World Class FC kit for the first time in June 2018 — a nine-year-old learning what a real club felt like. Eight summers, hundreds of training sessions, and one D1 commitment later, she folds that kit for the last time this month.</p>
