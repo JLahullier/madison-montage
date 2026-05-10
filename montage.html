@@ -151,6 +151,30 @@ section { padding: 0 1.5rem; max-width: 1100px; margin: 0 auto; }
 .hype-card img { width: 100%; border-radius: 3px; }
 .hype-text { font-weight: 600; font-size: 1.05rem; }
 .hype-date { color: var(--muted); font-size: 0.85rem; }
+/* ARC NOTE (8-year bridge: hero -> commitment) */
+.arc-note {
+  max-width: 720px; margin: 4rem auto 0; padding: 1.75rem 1.5rem;
+  text-align: center;
+}
+.arc-eyebrow {
+  font-family: 'Saira Condensed', 'Arial Narrow', sans-serif;
+  font-style: italic; font-weight: 800;
+  text-transform: uppercase; letter-spacing: 0.18em;
+  color: var(--accent);
+  font-size: clamp(0.95rem, 1.8vw, 1.2rem);
+  padding-bottom: 1rem;
+  border-bottom: 2px solid var(--rule);
+  margin-bottom: 1.25rem;
+}
+.arc-body p {
+  font-family: 'Lora', Georgia, serif;
+  font-style: italic;
+  font-size: clamp(1.05rem, 1.8vw, 1.25rem);
+  line-height: 1.65;
+  color: var(--ink);
+  max-width: 56ch; margin: 0 auto 0.85rem;
+}
+.arc-body p:last-child { margin-bottom: 0; }
 /* COMMITMENT (featured tweet right after hero) */
 .commitment-section {
   max-width: 1100px; margin: 4rem auto 5rem; padding: 0 1.5rem;
@@ -331,6 +355,14 @@ footer.colophon {
     </p>
   </header>
   
+    <aside class="arc-note">
+      <p class="arc-eyebrow">June 2018  →  June 2026</p>
+      <div class="arc-body">
+        <p>She pulled on a World Class FC kit for the first time in June 2018 — a nine-year-old learning what a real club felt like. Eight summers, hundreds of training sessions, and one D1 commitment later, she folds that kit for the last time this month.</p>
+        <p>The next chapter starts a few weeks after, in Buffalo. Same drive — new crest.</p>
+      </div>
+    </aside>
+    
     <section class="commitment-section">
       <p class="commitment-eyebrow">Verbal commitment · September 20, 2024</p>
       <article class="commitment-card">
