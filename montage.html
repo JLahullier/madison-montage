@@ -151,6 +151,41 @@ section { padding: 0 1.5rem; max-width: 1100px; margin: 0 auto; }
 .hype-card img { width: 100%; border-radius: 3px; }
 .hype-text { font-weight: 600; font-size: 1.05rem; }
 .hype-date { color: var(--muted); font-size: 0.85rem; }
+/* COMMITMENT (featured tweet right after hero) */
+.commitment-section {
+  max-width: 1100px; margin: 4rem auto 5rem; padding: 0 1.5rem;
+}
+.commitment-eyebrow {
+  font-family: 'Saira Condensed', 'Arial Narrow', sans-serif;
+  font-style: italic; font-weight: 700;
+  text-transform: uppercase; letter-spacing: 0.16em;
+  color: var(--accent); text-align: center;
+  font-size: clamp(0.85rem, 1.5vw, 1.05rem);
+  margin-bottom: 1.25rem;
+}
+.commitment-card {
+  display: grid; grid-template-columns: 1fr; gap: 1.5rem;
+  background: white;
+  padding: 1.75rem;
+  border-radius: 6px;
+  border-top: 5px solid var(--accent);
+  border-bottom: 5px solid var(--jet);
+  box-shadow: 0 12px 36px rgba(0,0,0,0.12);
+  max-width: 820px; margin: 0 auto;
+}
+.commitment-media img,
+.commitment-media video { width: 100%; border-radius: 4px; }
+.commitment-quote {
+  border-left: 5px solid var(--accent);
+  padding-left: 1.5rem;
+}
+.commitment-quote p {
+  font-size: clamp(1.2rem, 2vw, 1.5rem);
+  font-style: italic; line-height: 1.45;
+}
+@media (min-width: 720px) {
+  .commitment-card { grid-template-columns: 1fr 1fr; align-items: center; }
+}
 /* TIMELINE */
 .timeline { list-style: none; margin: 0 auto 6rem; max-width: 720px; padding-left: 1.5rem; border-left: 2px solid var(--rule); }
 .tl-entry { position: relative; padding: 1.5rem 0 1.5rem 1rem; }
@@ -158,7 +193,22 @@ section { padding: 0 1.5rem; max-width: 1100px; margin: 0 auto; }
   content: ""; position: absolute; left: -1.95rem; top: 1.9rem;
   width: 12px; height: 12px; border-radius: 50%; background: var(--accent);
 }
+.tl-entry.is-highlight::before { background: var(--accent); box-shadow: 0 0 0 4px rgba(204,0,0,0.18); width: 14px; height: 14px; left: -2.05rem; }
+.tl-entry.is-hype::before { background: var(--jet); }
 .tl-date { font-family: 'Caveat', cursive; font-size: 1.3rem; color: var(--accent); }
+.tl-tag {
+  display: inline-block;
+  font-family: 'Saira Condensed', 'Arial Narrow', sans-serif;
+  font-style: italic; font-weight: 700;
+  text-transform: uppercase; letter-spacing: 0.08em;
+  font-size: 0.72rem;
+  padding: 0.18rem 0.5rem 0.14rem;
+  border-radius: 3px;
+  margin-bottom: 0.5rem;
+  vertical-align: middle;
+}
+.tag-highlight { background: var(--accent); color: white; }
+.tag-hype { background: var(--jet); color: white; }
 .tl-body p { margin: 0.4rem 0 0.8rem; }
 .tl-body img { width: 100%; max-width: 420px; border-radius: 4px; margin-top: 0.5rem; }
 /* MEDIA — video player + clickable thumbs */
@@ -229,6 +279,38 @@ section { padding: 0 1.5rem; max-width: 1100px; margin: 0 auto; }
 @media (max-width: 480px) {
   .audio-player { right: 0.5rem; bottom: 0.5rem; width: calc(100vw - 1rem); }
 }
+/* CLOSING QUOTE */
+.closing-quote {
+  max-width: 760px; margin: 5rem auto 4rem; padding: 0 1.5rem;
+  text-align: center;
+}
+.closing-quote blockquote {
+  position: relative;
+  padding: 2rem 1rem 1.5rem;
+  border-top: 3px solid var(--accent);
+  border-bottom: 3px solid var(--jet);
+}
+.closing-quote blockquote::before {
+  content: "“"; position: absolute; top: -0.9rem; left: 50%;
+  transform: translateX(-50%);
+  background: var(--paper); padding: 0 0.8rem;
+  font-family: 'Lora', Georgia, serif;
+  font-size: 3rem; line-height: 1; color: var(--accent);
+}
+.closing-quote p {
+  font-family: 'Lora', Georgia, serif;
+  font-style: italic;
+  font-size: clamp(1.15rem, 2.4vw, 1.6rem);
+  line-height: 1.5;
+  margin-bottom: 1rem;
+}
+.closing-quote footer {
+  font-family: 'Saira Condensed', 'Arial Narrow', sans-serif;
+  font-style: italic; font-weight: 700;
+  text-transform: uppercase; letter-spacing: 0.16em;
+  color: var(--accent-deep);
+  font-size: 0.95rem;
+}
 footer.colophon {
   text-align: center; padding: 3rem 1rem 5rem; color: var(--muted);
   border-top: 1px solid var(--rule); font-size: 0.9rem;
@@ -248,473 +330,21 @@ footer.colophon {
       <span>Next stop: Buffalo.</span>
     </p>
   </header>
-  <h2 class="section-head">In her own words</h2><section>
-    <article class="tribute-card">
-      <div class="tribute-media"><a class="tw-photo-link" href="https://x.com/MaddyWc14/status/1837263355985227814" target="_blank" rel="noopener"><img class="tw-media" loading="lazy" src="media/1837263355985227814_0.jpg" alt=""></a></div>
-      <blockquote class="tribute-quote">
-        <p>I am beyond excited and blessed to announce my verbal commitment to play D1 soccer and further my education at @UBuffalo ! I want to thank my parents, coaches, teammates, friends, and family, who have been by my side throughout this journey. Thank you to @UBCoachBurke and the https://t.co/tH4sMgJM0K</p>
-        <footer>September 20, 2024</footer>
-      </blockquote>
-    </article>
-    
-
-    <article class="tribute-card">
-      <div class="tribute-media"><a class="tw-photo-link" href="https://x.com/MaddyWc14/status/1795157853008703972" target="_blank" rel="noopener"><img class="tw-media" loading="lazy" src="media/1795157853008703972_0.jpg" alt=""></a></div>
-      <blockquote class="tribute-quote">
-        <p>✈️Excited to be heading to ECNL North Carolina this coming weekend!
-
-Catch me in action:
-📅 5/31 at 4:00 PM vs. Arlington Soccer (Field 5)
-📅 6/1 at 2:00 PM vs. Highland FC (Field 20)
-📅 6/2 at 9:50 AM vs. Challenge SC (Field 12)
-
-@TheECNL @ECNLgirls @TopDrawerSoccer https://t.co/8Jrtvml3FC</p>
-        <footer>May 27, 2024</footer>
-      </blockquote>
-    </article>
-    
-
-    <article class="tribute-card">
-      <div class="tribute-media"><a class="tw-photo-link" href="https://x.com/MaddyWc14/status/1769489728867365095" target="_blank" rel="noopener"><img class="tw-media" loading="lazy" src="media/1769489728867365095_0.jpg" alt=""></a>
-        <a class="tw-photo-link" href="https://x.com/MaddyWc14/status/1769489728867365095" target="_blank" rel="noopener"><img class="tw-media" loading="lazy" src="media/1769489728867365095_1.jpg" alt=""></a>
-        <a class="tw-photo-link" href="https://x.com/MaddyWc14/status/1769489728867365095" target="_blank" rel="noopener"><img class="tw-media" loading="lazy" src="media/1769489728867365095_2.jpg" alt=""></a>
-        <a class="tw-photo-link" href="https://x.com/MaddyWc14/status/1769489728867365095" target="_blank" rel="noopener"><img class="tw-media" loading="lazy" src="media/1769489728867365095_3.jpg" alt=""></a></div>
-      <blockquote class="tribute-quote">
-        <p>Some action shots from today’s 3-3 draw against Penn Fusion at #jeffcup24
-@jeffersoncup @TheECNL @ECNLgirls @TopDrawerSoccer @TheSoccerWire @ImYouthSoccer @NcsaSoccer @WorldClassFC1 @WCFC08ECNL https://t.co/jr8D6qNbS5</p>
-        <footer>March 17, 2024</footer>
-      </blockquote>
-    </article>
-    
-
-    <article class="tribute-card">
-      <div class="tribute-media"><a class="tw-photo-link" href="https://x.com/MaddyWc14/status/1659533093600993285" target="_blank" rel="noopener"><img class="tw-media" loading="lazy" src="media/1659533093600993285_0.jpg" alt=""></a></div>
-      <blockquote class="tribute-quote">
-        <p>Excited to be playing at the @ECNLgirls New Jersey Showcase next weekend against some great competition!
-@ECNLgirls @TheECNL @TopDrawerSoccer @ImYouthSoccer @NcsaSoccer @ncsa @DanLauria3 @WorldClassFC1 @CoachKateNCSA  @WCFC08ECNL https://t.co/8Pv2VsQAmr</p>
-        <footer>May 19, 2023</footer>
-      </blockquote>
-    </article>
-    
-
-    <article class="tribute-card">
-      <div class="tribute-media"><figure class="tw-video"><video class="tw-media" controls preload="metadata" poster="media/1782145583655903546_0.jpg" playsinline><source src="media/1782145583655903546_0.mp4" type="video/mp4">Your browser cannot play this video.</video><a class="tw-source" href="https://x.com/MaddyWc14/status/1782145583655903546" target="_blank" rel="noopener">↗ open on X</a></figure>
-        <a class="tw-photo-link" href="https://x.com/MaddyWc14/status/1782145583655903546" target="_blank" rel="noopener"><img class="tw-media" loading="lazy" src="media/1782145583655903546_1.jpg" alt=""></a>
-        <a class="tw-photo-link" href="https://x.com/MaddyWc14/status/1782145583655903546" target="_blank" rel="noopener"><img class="tw-media" loading="lazy" src="media/1782145583655903546_2.jpg" alt=""></a>
-        <a class="tw-photo-link" href="https://x.com/MaddyWc14/status/1782145583655903546" target="_blank" rel="noopener"><img class="tw-media" loading="lazy" src="media/1782145583655903546_3.jpg" alt=""></a></div>
-      <blockquote class="tribute-quote">
-        <p>My goal from today against East Meadow and a few other pics from the weekend. @TheECNL @ECNLgirls @TopDrawerSoccer @TheSoccerWire @ImYouthSoccer @NcsaSoccer @WorldClassFC1 @WCFC08ECNL https://t.co/T2yRwH3BEi</p>
-        <footer>April 21, 2024</footer>
-      </blockquote>
-    </article>
-    
-
-    <article class="tribute-card">
-      <div class="tribute-media"><figure class="tw-video"><video class="tw-media" controls preload="metadata" poster="media/1769839562170282446_0.jpg" playsinline><source src="media/1769839562170282446_0.mp4" type="video/mp4">Your browser cannot play this video.</video><a class="tw-source" href="https://x.com/MaddyWc14/status/1769839562170282446" target="_blank" rel="noopener">↗ open on X</a></figure></div>
-      <blockquote class="tribute-quote">
-        <p>🌟 Just dropped: My #jeffcup24 highlights are live! Featuring a standout tackle from the NC Courage game below. Check out the full highlight reel here: Jeff Cup 2024 Highlights - https://t.co/AGkA5gsTjC 🚀
-@jeffersoncup @TheECNL @ECNLgirls @TopDrawerSoccer @TheSoccerWire https://t.co/6qTAR6NVkB</p>
-        <footer>March 18, 2024</footer>
-      </blockquote>
-    </article>
-    
-
-    <article class="tribute-card">
-      <div class="tribute-media"><figure class="tw-video"><video class="tw-media" controls preload="metadata" poster="media/1941478833347309919_0.jpg" playsinline><source src="media/1941478833347309919_0.mp4" type="video/mp4">Your browser cannot play this video.</video><a class="tw-source" href="https://x.com/i/status/1941478833347309919" target="_blank" rel="noopener">↗ open on X</a></figure></div>
-      <blockquote class="tribute-quote">
-        <p>My assist in our round of 16 3-2 loss against the Michigan Hawks.  Not the way we wanted to end our season, but we fought to the end! https://t.co/JIXLWxA0Qz</p>
-        <footer>July 5, 2025</footer>
-      </blockquote>
-    </article>
-    
-
-    <article class="tribute-card">
-      <div class="tribute-media"><figure class="tw-video"><video class="tw-media" controls preload="metadata" poster="media/1794321963638538328_0.jpg" playsinline><source src="media/1794321963638538328_0.mp4" type="video/mp4">Your browser cannot play this video.</video><a class="tw-source" href="https://x.com/MaddyWc14/status/1794321963638538328" target="_blank" rel="noopener">↗ open on X</a></figure></div>
-      <blockquote class="tribute-quote">
-        <p>Game Day!
-➡️PDA BLUE
-⌚️11:20 AM
-📍 1 Upperpond Road
-       Somerset, NJ
-       Main Complex- Field 4
-@TheECNL @ECNLgirls @TopDrawerSoccer @TheSoccerWire @ImYouthSoccer @NcsaSoccer @WorldClassFC1 @WCFC08ECNL https://t.co/i8izNsuQxR</p>
-        <footer>May 25, 2024</footer>
-      </blockquote>
-    </article>
-    
-
-    <article class="tribute-card">
-      <div class="tribute-media"><figure class="tw-video"><video class="tw-media" controls preload="metadata" poster="media/1784181144767897873_0.jpg" playsinline><source src="media/1784181144767897873_0.mp4" type="video/mp4">Your browser cannot play this video.</video><a class="tw-source" href="https://x.com/MaddyWc14/status/1784181144767897873" target="_blank" rel="noopener">↗ open on X</a></figure></div>
-      <blockquote class="tribute-quote">
-        <p>Game Day!
-➡️FSA ECNL
-⌚️2:30 PM
-📍 FSA
-      11 Executive Dr.
-      Farmington, CT 06032
-@TheECNL @ECNLgirls @TopDrawerSoccer @TheSoccerWire @ImYouthSoccer @NcsaSoccer @WorldClassFC1 @WCFC08ECNL https://t.co/dNET9z3wyq</p>
-        <footer>April 27, 2024</footer>
-      </blockquote>
-    </article>
-    
-
-    <article class="tribute-card">
-      <div class="tribute-media"><a class="tw-photo-link" href="https://x.com/MaddyWc14/status/1740096429899804874" target="_blank" rel="noopener"><img class="tw-media" loading="lazy" src="media/1740096429899804874_0.jpg" alt=""></a></div>
-      <blockquote class="tribute-quote">
-        <p>I will be at @ECNLgirls #ECNLFL 🌞🌴.  Schedule 📅and highlights 🎥 from Nov/Dec ECNL games are below.  Come see me and the @WCFC08ECNL girls!
-🎥Highlights-  https://t.co/m4eJ9rwjW3
-@ImYouthSoccer @PrepSoccer @TopDrawerSoccer @TheSoccerWire  @TheECNL @NcsaSoccer @CoachKateNCSA https://t.co/DAABRzrLP1</p>
-        <footer>December 27, 2023</footer>
-      </blockquote>
-    </article>
-    </section><h2 class="section-head">The highlight reel</h2><section><div class="hype-grid">
-    <article class="hype-card">
-      <a class="tw-photo-link" href="https://x.com/MaddyWc14/status/1636144176252219392" target="_blank" rel="noopener"><img class="tw-media" loading="lazy" src="media/1636144176252219392_0.jpg" alt=""></a>
-      <p class="hype-text">Weather forced us to cancel practice, but the gym is always open!  #HWPO 💪⚽️💪 https://t.co/pXG1kmH0EA</p>
-      <span class="hype-date">March 15, 2023</span>
-    </article>
-    
-
-    <article class="hype-card">
-      <a class="tw-photo-link" href="https://x.com/MaddyWc14/status/1636694587703017478" target="_blank" rel="noopener"><img class="tw-media" loading="lazy" src="media/1636694587703017478_0.jpg" alt=""></a>
-      <p class="hype-text">One week till @WCFC08ECNL competes in #JeffCup2023! Excited to show my skills &amp;amp; commitment.  Ladies, let&#x27;s win that title! 🏆⚽ 
-@jeffersoncup @ECNLgirls @TheECNL @TopDrawerSoccer @ImYouthSoccer @ImCollegeSoccer @NcsaSoccer @ncsa @DanLauria3 @WorldClassFC1 https://t.co/dbUcfCP4st</p>
-      <span class="hype-date">March 17, 2023</span>
-    </article>
-    
-
-    <article class="hype-card">
-      <figure class="tw-video"><video class="tw-media" controls preload="metadata" poster="media/1637781917687848960_0.jpg" playsinline><source src="media/1637781917687848960_0.mp4" type="video/mp4">Your browser cannot play this video.</video><a class="tw-source" href="https://x.com/MaddyWc14/status/1637781917687848960" target="_blank" rel="noopener">↗ open on X</a></figure>
-      <p class="hype-text">Another goal 🥅 from this weekend this time against Scorpions FC.  Great 3-0 win. @ECNLgirls @TheECNL @TopDrawerSoccer @ImYouthSoccer @ImCollegeSoccer @NcsaSoccer @ncsa @DanLauria3 @WorldClassFC1 https://t.co/OvQpoPLDwH</p>
-      <span class="hype-date">March 20, 2023</span>
-    </article>
-    
-
-    <article class="hype-card">
-      <figure class="tw-video"><video class="tw-media" controls preload="metadata" poster="media/1639761849821298691_0.jpg" playsinline><source src="media/1639761849821298691_0.mp4" type="video/mp4">Your browser cannot play this video.</video><a class="tw-source" href="https://x.com/MaddyWc14/status/1639761849821298691" target="_blank" rel="noopener">↗ open on X</a></figure>
-      <p class="hype-text">My Goal 🥅from this morning&#x27;s game against FC Delco at #jeffcup23. Excellent passing from my teammates on this one! @jeffersoncup 
-@ECNLgirls @TheECNL @TopDrawerSoccer @ImYouthSoccer @NcsaSoccer @ncsa @DanLauria3 @WorldClassFC1 https://t.co/bgEXwEHDdE</p>
-      <span class="hype-date">March 25, 2023</span>
-    </article>
-    
-
-    <article class="hype-card">
-      <figure class="tw-video"><video class="tw-media" controls preload="metadata" poster="media/1642502619796045824_0.jpg" playsinline><source src="media/1642502619796045824_0.mp4" type="video/mp4">Your browser cannot play this video.</video><a class="tw-source" href="https://x.com/MaddyWc14/status/1642502619796045824" target="_blank" rel="noopener">↗ open on X</a></figure>
-      <p class="hype-text">Submitting this goal for March 2023 to the #ECNLKwickGoal Goal of the Month.
-
-@ECNLGirls 
-@Kwikgoal 
-#ECNLKwikGoal https://t.co/nLAPZ6J9af</p>
-      <span class="hype-date">April 2, 2023</span>
-    </article>
-    
-
-    <article class="hype-card">
-      <a class="tw-photo-link" href="https://x.com/MaddyWc14/status/1647687882419625984" target="_blank" rel="noopener"><img class="tw-media" loading="lazy" src="media/1647687882419625984_0.jpg" alt=""></a>
-        <a class="tw-photo-link" href="https://x.com/MaddyWc14/status/1647687882419625984" target="_blank" rel="noopener"><img class="tw-media" loading="lazy" src="media/1647687882419625984_1.jpg" alt=""></a>
-        <a class="tw-photo-link" href="https://x.com/MaddyWc14/status/1647687882419625984" target="_blank" rel="noopener"><img class="tw-media" loading="lazy" src="media/1647687882419625984_2.jpg" alt=""></a>
-      <p class="hype-text">Pictures from our draw against SUSA today.  That one with the goalie ended up being a goal ⚽️🥅video highlight soon📽️ https://t.co/TUeMjTgFMN</p>
-      <span class="hype-date">April 16, 2023</span>
-    </article>
-    
-
-    <article class="hype-card">
-      <figure class="tw-video"><video class="tw-media" controls preload="metadata" poster="media/1647761847049658368_0.jpg" playsinline><source src="media/1647761847049658368_0.mp4" type="video/mp4">Your browser cannot play this video.</video><a class="tw-source" href="https://x.com/MaddyWc14/status/1647761847049658368" target="_blank" rel="noopener">↗ open on X</a></figure>
-      <p class="hype-text">My goal from today’s game against SUSA 2008 ECNL ⚽️🥅💪
-@ECNLgirls @TheECNL @TopDrawerSoccer @ImYouthSoccer @NcsaSoccer @ncsa @DanLauria3 @WorldClassFC1 https://t.co/JVTzqylob7</p>
-      <span class="hype-date">April 17, 2023</span>
-    </article>
-    
-
-    <article class="hype-card">
-      
-      <p class="hype-text">Help me take this home! 💪  retweet, like, and share my #ECNLkwikGoal 🥅⚽️of the month. @WCFC08ECNL @WorldClassFC1 @HHvarsitysports @hhblackhole @NcsaSoccer @ncsa</p>
-      <span class="hype-date">April 21, 2023</span>
-    </article>
-    
-
-    <article class="hype-card">
-      <figure class="tw-video"><video class="tw-media" controls preload="metadata" poster="media/1655521555172950019_0.jpg" playsinline><source src="media/1655521555172950019_0.mp4" type="video/mp4">Your browser cannot play this video.</video><a class="tw-source" href="https://x.com/MaddyWc14/status/1655521555172950019" target="_blank" rel="noopener">↗ open on X</a></figure>
-      <p class="hype-text">Played at the Defensive Midfield position this weekend and had an opportunity to make a run during our game against FC Stars Blue resulting in a goal.  
-@ECNLgirls @TheECNL @TopDrawerSoccer @ImYouthSoccer @NcsaSoccer @ncsa @DanLauria3 @WorldClassFC1 @CoachKateNCSA  @WCFC08ECNL https://t.co/nPIzGesMVA</p>
-      <span class="hype-date">May 8, 2023</span>
-    </article>
-    
-
-    <article class="hype-card">
-      <a class="tw-photo-link" href="https://x.com/MaddyWc14/status/1662537542518882306" target="_blank" rel="noopener"><img class="tw-media" loading="lazy" src="media/1662537542518882306_0.jpg" alt=""></a>
-      <p class="hype-text">First game results 2-0 win! 💪 https://t.co/EEfmAiW97s</p>
-      <span class="hype-date">May 27, 2023</span>
-    </article>
-    
-
-    <article class="hype-card">
-      <a class="tw-photo-link" href="https://x.com/MaddyWc14/status/1662938601166974977" target="_blank" rel="noopener"><img class="tw-media" loading="lazy" src="media/1662938601166974977_0.jpg" alt=""></a>
-      <p class="hype-text">Another win today.  Rolling 💪⚽️💪@WCFC08ECNL https://t.co/G88359s44Q</p>
-      <span class="hype-date">May 28, 2023</span>
-    </article>
-    
-
-    <article class="hype-card">
-      <a class="tw-photo-link" href="https://x.com/MaddyWc14/status/1670842044267339776" target="_blank" rel="noopener"><img class="tw-media" loading="lazy" src="media/1670842044267339776_0.jpg" alt=""></a>
-      <p class="hype-text">Heading West to #ECNLPlayoffs ⚽️🌴🏆
-🗓️- https://t.co/01LuHLeJt2
-
-@ECNLgirls @TheECNL @TopDrawerSoccer @ImYouthSoccer @NcsaSoccer @ncsa @WorldClassFC1 @CoachKateNCSA @WCFC08ECNL @PitchPicks3 https://t.co/ky1QlOtrAl</p>
-      <span class="hype-date">June 19, 2023</span>
-    </article>
-    
-
-    <article class="hype-card">
-      
-      <p class="hype-text">WCFC 2008 with the 3-2 win🙌💪 way to start the season. @ECNLgirls @ImYouthSoccer @WorldClassFC1 @TopDrawerSoccer @PrepSoccer @TheSoccerWire</p>
-      <span class="hype-date">December 9, 2023</span>
-    </article>
-    
-
-    <article class="hype-card">
-      <a class="tw-photo-link" href="https://x.com/MaddyWc14/status/1744030548991910250" target="_blank" rel="noopener"><img class="tw-media" loading="lazy" src="media/1744030548991910250_0.jpg" alt=""></a>
-      <p class="hype-text">1st win down.  Great job @WCFC08ECNL 💪.  Now let’s get ready for the next match!  Detail below: https://t.co/HxUOg1EUlB</p>
-      <span class="hype-date">January 7, 2024</span>
-    </article>
-    
-
-    <article class="hype-card">
-      <a class="tw-photo-link" href="https://x.com/MaddyWc14/status/1744405997328740515" target="_blank" rel="noopener"><img class="tw-media" loading="lazy" src="media/1744405997328740515_0.jpg" alt=""></a>
-      <p class="hype-text">Another great win today by @WCFC08ECNL let’s finish this tomorrow #ECNLFL. Details below for match 3: https://t.co/qANr6NRZVC</p>
-      <span class="hype-date">January 8, 2024</span>
-    </article>
-    
-
-    <article class="hype-card">
-      <a class="tw-photo-link" href="https://x.com/MaddyWc14/status/1746572864310886890" target="_blank" rel="noopener"><img class="tw-media" loading="lazy" src="media/1746572864310886890_0.jpg" alt=""></a>
-      <p class="hype-text">@ECNLgirls #ECNLFL @WCFC08ECNL 
-
-Game Highlights are up 🎥 - https://t.co/e7D0UPXN8F
-
-Next Stop #ECNLDALLAS 🤠💪 https://t.co/Ub7gWmwdnl</p>
-      <span class="hype-date">January 14, 2024</span>
-    </article>
-    
-
-    <article class="hype-card">
-      <a class="tw-photo-link" href="https://x.com/MaddyWc14/status/1758979318749765716" target="_blank" rel="noopener"><img class="tw-media" loading="lazy" src="media/1758979318749765716_0.jpg" alt=""></a>
-      <p class="hype-text">1st Match down with a 3-0 win at #ECNLDTX  great job by the squad @WCFC08ECNL 💪. https://t.co/qqhGRmYQCG</p>
-      <span class="hype-date">February 17, 2024</span>
-    </article>
-    
-
-    <article class="hype-card">
-      <a class="tw-photo-link" href="https://x.com/MaddyWc14/status/1759692607104458898" target="_blank" rel="noopener"><img class="tw-media" loading="lazy" src="media/1759692607104458898_0.jpg" alt=""></a>
-      <p class="hype-text">Added another win 💪this afternoon at #ECNLDTX 🤠finishing the showcase with 2 wins and 1 draw.  Now back to ✈️ NJ/NY to re-start the spring season with @WCFC08ECNL https://t.co/KH6TOqyMFE</p>
-      <span class="hype-date">February 19, 2024</span>
-    </article>
-    
-
-    <article class="hype-card">
-      <figure class="tw-video"><video class="tw-media" controls preload="metadata" poster="media/1766175382783283468_0.jpg" playsinline><source src="media/1766175382783283468_0.mp4" type="video/mp4">Your browser cannot play this video.</video><a class="tw-source" href="https://x.com/MaddyWc14/status/1766175382783283468" target="_blank" rel="noopener">↗ open on X</a></figure>
-      <p class="hype-text">Kicking off the @jeffersoncup 2024 with a bang! Catch me in action with @WCFC08ECNL, ready to dominate the Championship Bracket! 💪⚽️
-
-📆 Schedule:
-🔸3/15 11:20 AM - TSJ FC @ West Creek, Field 05
-🔸3/16 9:40 AM - NC Courage @ River City Sportsplex, Field 05
-🔸3/17 8:00 AM - Penn https://t.co/sxmoAUVcfB</p>
-      <span class="hype-date">March 8, 2024</span>
-    </article>
-    
-
-    <article class="hype-card">
-      <a class="tw-photo-link" href="https://x.com/MaddyWc14/status/1766581035729293707" target="_blank" rel="noopener"><img class="tw-media" loading="lazy" src="media/1766581035729293707_0.jpg" alt=""></a>
-      <p class="hype-text">Great 3-0 win today by @WCFC08ECNL 💪⚽️ Let’s keep it up. Next match tomorrow 9:00am. https://t.co/4ZM5YmzcBz</p>
-      <span class="hype-date">March 9, 2024</span>
-    </article>
-    
-
-    <article class="hype-card">
-      <a class="tw-photo-link" href="https://x.com/MaddyWc14/status/1768694517362725153" target="_blank" rel="noopener"><img class="tw-media" loading="lazy" src="media/1768694517362725153_0.jpg" alt=""></a>
-      <p class="hype-text">Happy to put a Win on the board with @WCFC08ECNL in day 1 Jefferson Cup 2024. https://t.co/Fm0h3fbUWB</p>
-      <span class="hype-date">March 15, 2024</span>
-    </article>
-    
-
-    <article class="hype-card">
-      <a class="tw-photo-link" href="https://x.com/MaddyWc14/status/1768731257700004172" target="_blank" rel="noopener"><img class="tw-media" loading="lazy" src="media/1768731257700004172_0.jpg" alt=""></a>
-        <a class="tw-photo-link" href="https://x.com/MaddyWc14/status/1768731257700004172" target="_blank" rel="noopener"><img class="tw-media" loading="lazy" src="media/1768731257700004172_1.jpg" alt=""></a>
-        <a class="tw-photo-link" href="https://x.com/MaddyWc14/status/1768731257700004172" target="_blank" rel="noopener"><img class="tw-media" loading="lazy" src="media/1768731257700004172_2.jpg" alt=""></a>
-        <a class="tw-photo-link" href="https://x.com/MaddyWc14/status/1768731257700004172" target="_blank" rel="noopener"><img class="tw-media" loading="lazy" src="media/1768731257700004172_3.jpg" alt=""></a>
-      <p class="hype-text">Some action shots from today’s 3-0 win at #jeffcup24
-@jeffersoncup @TheECNL @ECNLgirls @TopDrawerSoccer @TheSoccerWire @ImYouthSoccer @NcsaSoccer @WorldClassFC1 @WCFC08ECNL https://t.co/qoRo3ozpBS</p>
-      <span class="hype-date">March 15, 2024</span>
-    </article>
-    
-
-    <article class="hype-card">
-      
-      <p class="hype-text">Check it out! 🔥 Our @WCFC08ECNL squad made it into the top 25 teams in the country, according to @TopDrawerSoccer! 😎 We&#x27;ve been grinding, and it&#x27;s awesome to see our hard work getting noticed. 💪 
-#WeAreWCFC @ECNLgirls @ImYouthSoccer  @NcsaSoccer @WorldClassFC1</p>
-      <span class="hype-date">April 6, 2024</span>
-    </article>
-    
-
-    <article class="hype-card">
-      <a class="tw-photo-link" href="https://x.com/MaddyWc14/status/1779259697511514279" target="_blank" rel="noopener"><img class="tw-media" loading="lazy" src="media/1779259697511514279_0.jpg" alt=""></a>
-      <p class="hype-text">2-0 Win - Tomorrow FC Stars Blue @ 3pm https://t.co/Vry5KUbTWb</p>
-      <span class="hype-date">April 13, 2024</span>
-    </article>
-    
-
-    <article class="hype-card">
-      <figure class="tw-video"><video class="tw-media" controls preload="metadata" poster="media/1779513159767761186_0.jpg" playsinline><source src="media/1779513159767761186_0.mp4" type="video/mp4">Your browser cannot play this video.</video><a class="tw-source" href="https://x.com/MaddyWc14/status/1779513159767761186" target="_blank" rel="noopener">↗ open on X</a></figure>
-      <p class="hype-text">My goal in yesterday’s game against FC Stars White @TheECNL @ECNLgirls @TopDrawerSoccer @TheSoccerWire @ImYouthSoccer @NcsaSoccer @WorldClassFC1 @WCFC08ECNL https://t.co/NLHqsOMjdE</p>
-      <span class="hype-date">April 14, 2024</span>
-    </article>
-    
-
-    <article class="hype-card">
-      <a class="tw-photo-link" href="https://x.com/MaddyWc14/status/1779618071788802088" target="_blank" rel="noopener"><img class="tw-media" loading="lazy" src="media/1779618071788802088_0.jpg" alt=""></a>
-      <p class="hype-text">Big win today against FC Stars Blue and 2 Ws for the weekend 💪 Moving ⬆️ the table!
-@TheECNL @ECNLgirls @TopDrawerSoccer @TheSoccerWire @ImYouthSoccer @NcsaSoccer @WorldClassFC1 @WCFC08ECNL https://t.co/pjdquc7XXf</p>
-      <span class="hype-date">April 14, 2024</span>
-    </article>
-    
-
-    <article class="hype-card">
-      <a class="tw-photo-link" href="https://x.com/MaddyWc14/status/1781815974900973835" target="_blank" rel="noopener"><img class="tw-media" loading="lazy" src="media/1781815974900973835_0.jpg" alt=""></a>
-      <p class="hype-text">2-0 win against SUSA FC.  Tomorrow is East Meadow home at 10:45 am. https://t.co/UelaUkd3I3</p>
-      <span class="hype-date">April 20, 2024</span>
-    </article>
-    
-
-    <article class="hype-card">
-      <a class="tw-photo-link" href="https://x.com/MaddyWc14/status/1782100866779988282" target="_blank" rel="noopener"><img class="tw-media" loading="lazy" src="media/1782100866779988282_0.jpg" alt=""></a>
-      <p class="hype-text">3-0 win today making it 2 wins and clean sheets for this weekend! https://t.co/jmvEhjdbPi</p>
-      <span class="hype-date">April 21, 2024</span>
-    </article>
-    
-
-    <article class="hype-card">
-      <figure class="tw-video"><video class="tw-media" controls preload="metadata" poster="media/1784654765143560248_0.jpg" playsinline><source src="media/1784654765143560248_0.mp4" type="video/mp4">Your browser cannot play this video.</video><a class="tw-source" href="https://x.com/MaddyWc14/status/1784654765143560248" target="_blank" rel="noopener">↗ open on X</a></figure>
-      <p class="hype-text">Full Time 2-1 Win for today 💪 https://t.co/O9sNb0wdOJ</p>
-      <span class="hype-date">April 28, 2024</span>
-    </article>
-    
-
-    <article class="hype-card">
-      <a class="tw-photo-link" href="https://x.com/MaddyWc14/status/1785015962971865582" target="_blank" rel="noopener"><img class="tw-media" loading="lazy" src="media/1785015962971865582_0.jpg" alt=""></a>
-        <a class="tw-photo-link" href="https://x.com/MaddyWc14/status/1785015962971865582" target="_blank" rel="noopener"><img class="tw-media" loading="lazy" src="media/1785015962971865582_1.jpg" alt=""></a>
-        <a class="tw-photo-link" href="https://x.com/MaddyWc14/status/1785015962971865582" target="_blank" rel="noopener"><img class="tw-media" loading="lazy" src="media/1785015962971865582_2.jpg" alt=""></a>
-        <a class="tw-photo-link" href="https://x.com/MaddyWc14/status/1785015962971865582" target="_blank" rel="noopener"><img class="tw-media" loading="lazy" src="media/1785015962971865582_3.jpg" alt=""></a>
-      <p class="hype-text">Check out these shots from our latest matches! 📸⚽ FSA was a  1-1 draw and we took a 2-1 victory against Scorpions FC. Amazing teamwork, as always, @WCFC08ECNL! Up next, we&#x27;re hosting FC Stars Blue and White. It&#x27;s a close race in the New England Conference—every game counts! https://t.co/dvDvx9qQNt</p>
-      <span class="hype-date">April 29, 2024</span>
-    </article>
-    
-
-    <article class="hype-card">
-      <figure class="tw-video"><video class="tw-media" controls preload="metadata" poster="media/1787248235762909580_0.jpg" playsinline><source src="media/1787248235762909580_0.mp4" type="video/mp4">Your browser cannot play this video.</video><a class="tw-source" href="https://x.com/MaddyWc14/status/1787248235762909580" target="_blank" rel="noopener">↗ open on X</a></figure>
-      <p class="hype-text">Strong finish to the weekend with a 5-0 win over Stars White.  We end the regular season next weekend with CFC on Sunday. https://t.co/UOpIENsNK3</p>
-      <span class="hype-date">May 5, 2024</span>
-    </article>
-    
-
-    <article class="hype-card">
-      <a class="tw-photo-link" href="https://x.com/MaddyWc14/status/1789753008315637934" target="_blank" rel="noopener"><img class="tw-media" loading="lazy" src="media/1789753008315637934_0.jpg" alt=""></a>
-      <p class="hype-text">That’s a wrap on the regular season! Ended today’s game at CFC with a 0-0 draw and finished with a strong 10-1-3 record. Next challenge: National Playoffs in Seattle! Ready to battle it out! ⚽🛡️ #ECNL #NextStopNationals https://t.co/RMZpu3Rkdh</p>
-      <span class="hype-date">May 12, 2024</span>
-    </article>
-    
-
-    <article class="hype-card">
-      <a class="tw-photo-link" href="https://x.com/MaddyWc14/status/1792206358164525527" target="_blank" rel="noopener"><img class="tw-media" loading="lazy" src="media/1792206358164525527_0.jpg" alt=""></a>
-      <p class="hype-text">Excited to showcase my defensive midfielder skills at the PDA NJ Showcase! Watch me with @WCFC08ECNL on 5/25 at 11:20 AM (Field #4) and 5/26 at 11:20 AM (Field #13). Excited to show what I’ve got! 💪
-@TheECNL @ECNLgirls @TopDrawerSoccer @TheSoccerWire @ImYouthSoccer @NcsaSoccer https://t.co/jiWef8qPl6</p>
-      <span class="hype-date">May 19, 2024</span>
-    </article>
-    
-
-    <article class="hype-card">
-      <figure class="tw-video"><video class="tw-media" controls preload="metadata" poster="media/1796664830738264232_0.jpg" playsinline><source src="media/1796664830738264232_0.mp4" type="video/mp4">Your browser cannot play this video.</video><a class="tw-source" href="https://x.com/MaddyWc14/status/1796664830738264232" target="_blank" rel="noopener">↗ open on X</a></figure>
-      <p class="hype-text">3-2 Win https://t.co/LtxS3I3QtF</p>
-      <span class="hype-date">May 31, 2024</span>
-    </article>
-    
-
-    <article class="hype-card">
-      <figure class="tw-video"><video class="tw-media" controls preload="metadata" poster="media/1796927381078254016_0.jpg" playsinline><source src="media/1796927381078254016_0.mp4" type="video/mp4">Your browser cannot play this video.</video><a class="tw-source" href="https://x.com/MaddyWc14/status/1796927381078254016" target="_blank" rel="noopener">↗ open on X</a></figure>
-      <p class="hype-text">The numbers are in from Game 1 of #ECNLNC  98 schools from across the nation came out to watch @WCFC08ECNL  play! 🌟 Representing 77-D1, 2-D2, and 19-D3 colleges! 🥇 Top conferences: Big Ten, SEC, ACC, Patriot League, and MAC! 🏅 Top states: PA, NY, OH, VA, and MA! Excited for https://t.co/dxyCOh23zB</p>
-      <span class="hype-date">June 1, 2024</span>
-    </article>
-    
-
-    <article class="hype-card">
-      <figure class="tw-video"><video class="tw-media" controls preload="metadata" poster="media/1797002642448597109_0.jpg" playsinline><source src="media/1797002642448597109_0.mp4" type="video/mp4">Your browser cannot play this video.</video><a class="tw-source" href="https://x.com/MaddyWc14/status/1797002642448597109" target="_blank" rel="noopener">↗ open on X</a></figure>
-      <p class="hype-text">6-0 Win Today https://t.co/PXhX8uhLMx</p>
-      <span class="hype-date">June 1, 2024</span>
-    </article>
-    
-
-    <article class="hype-card">
-      <figure class="tw-video"><video class="tw-media" controls preload="metadata" poster="media/1797294337480417454_0.jpg" playsinline><source src="media/1797294337480417454_0.mp4" type="video/mp4">Your browser cannot play this video.</video><a class="tw-source" href="https://x.com/MaddyWc14/status/1797294337480417454" target="_blank" rel="noopener">↗ open on X</a></figure>
-      <p class="hype-text">Day three and another win 3-1.  Next stop National Playoffs. https://t.co/9cP2dtOsYX</p>
-      <span class="hype-date">June 2, 2024</span>
-    </article>
-    
-
-    <article class="hype-card">
-      <a class="tw-photo-link" href="https://x.com/MaddyWc14/status/1798085703693480257" target="_blank" rel="noopener"><img class="tw-media" loading="lazy" src="media/1798085703693480257_0.jpg" alt=""></a>
-        <a class="tw-photo-link" href="https://x.com/MaddyWc14/status/1798085703693480257" target="_blank" rel="noopener"><img class="tw-media" loading="lazy" src="media/1798085703693480257_1.jpg" alt=""></a>
-        <a class="tw-photo-link" href="https://x.com/MaddyWc14/status/1798085703693480257" target="_blank" rel="noopener"><img class="tw-media" loading="lazy" src="media/1798085703693480257_2.jpg" alt=""></a>
-        <a class="tw-photo-link" href="https://x.com/MaddyWc14/status/1798085703693480257" target="_blank" rel="noopener"><img class="tw-media" loading="lazy" src="media/1798085703693480257_3.jpg" alt=""></a>
-      <p class="hype-text">Thrilled by our undefeated run at ECNL NC! ⚽💪 @WCFC08ECNL crushed it with a 3-0 record. Huge thanks to the 122 schools&#x27; coaches who watched us. 🙏📚 Next up: National Playoffs! 🏆🚀 #ECNL #RoadToNationals @TheECNL @ECNLgirls @TopDrawerSoccer @TheSoccerWire @ImYouthSoccer https://t.co/Y2JYCGnrsE</p>
-      <span class="hype-date">June 4, 2024</span>
-    </article>
-    
-
-    <article class="hype-card">
-      <figure class="tw-video"><video class="tw-media" controls preload="metadata" poster="media/1904305482921103429_0.jpg" playsinline><source src="media/1904305482921103429_0.mp4" type="video/mp4">Your browser cannot play this video.</video><a class="tw-source" href="https://x.com/i/status/1904305482921103429" target="_blank" rel="noopener">↗ open on X</a></figure>
-      <p class="hype-text">Had a great weekend @jeffersoncup enjoyed playing more at the attacking midfield position.  Here is my goal  from our 2-0 win against Bethesda on Saturday. https://t.co/XEf2esIuqg</p>
-      <span class="hype-date">March 24, 2025</span>
-    </article>
-    
-
-    <article class="hype-card">
-      <a class="tw-photo-link" href="https://x.com/i/status/1924401160246505765" target="_blank" rel="noopener"><img class="tw-media" loading="lazy" src="media/1924401160246505765_0.jpg" alt=""></a>
-        <a class="tw-photo-link" href="https://x.com/i/status/1924401160246505765" target="_blank" rel="noopener"><img class="tw-media" loading="lazy" src="media/1924401160246505765_1.jpg" alt=""></a>
-        <figure class="tw-video"><video class="tw-media" controls preload="metadata" poster="media/1924401160246505765_2.jpg" playsinline><source src="media/1924401160246505765_2.mp4" type="video/mp4">Your browser cannot play this video.</video><a class="tw-source" href="https://x.com/i/status/1924401160246505765" target="_blank" rel="noopener">↗ open on X</a></figure>
-        <a class="tw-photo-link" href="https://x.com/i/status/1924401160246505765" target="_blank" rel="noopener"><img class="tw-media" loading="lazy" src="media/1924401160246505765_3.jpg" alt=""></a>
-      <p class="hype-text">Had a great weekend playing with my @WCFC08ECNL team and winning our conference with an undefeated season.  Looking forward to @ECNLgirls National Playoffs 🕶️🌊☀️ https://t.co/yxRztIOsZH</p>
-      <span class="hype-date">May 19, 2025</span>
-    </article>
-    
-
-    <article class="hype-card">
-      <a class="tw-photo-link" href="https://x.com/i/status/1938411637192667617" target="_blank" rel="noopener"><img class="tw-media" loading="lazy" src="media/1938411637192667617_0.jpg" alt=""></a>
-      <p class="hype-text">Game 1 down 2-0 win. https://t.co/86wJI214SQ</p>
-      <span class="hype-date">June 27, 2025</span>
-    </article>
-    
-
-    <article class="hype-card">
-      <a class="tw-photo-link" href="https://x.com/i/status/1939829188808384954" target="_blank" rel="noopener"><img class="tw-media" loading="lazy" src="media/1939829188808384954_0.jpg" alt=""></a>
-      <p class="hype-text">📣 WE’RE IN THE ROUND OF 16! ⚽
-
-16 teams. One goal.
-
-Proud to be able to play with my @WCFC08ECNL  team at the 2025 @ECNLgirls U17 Playoffs. 
-
-WCFC -vs- Michigan Hawks
-7/1 10:00am Field 11
-
-Let’s keep pushing. 
-
-Next stop: VA
-
-#ECNLPlayoffs #RoundOf16 #WorldClassFC #U17 https://t.co/uQn46EPlW0</p>
-      <span class="hype-date">June 30, 2025</span>
-    </article>
-    </div></section><h2 class="section-head">The whole journey</h2><section><ul class="timeline">
+  
+    <section class="commitment-section">
+      <p class="commitment-eyebrow">Verbal commitment · September 20, 2024</p>
+      <article class="commitment-card">
+        <div class="commitment-media"><a class="tw-photo-link" href="https://x.com/MaddyWc14/status/1837263355985227814" target="_blank" rel="noopener"><img class="tw-media" loading="lazy" src="media/1837263355985227814_0.jpg" alt=""></a></div>
+        <blockquote class="commitment-quote">
+          <p>I am beyond excited and blessed to announce my verbal commitment to play D1 soccer and further my education at @UBuffalo ! I want to thank my parents, coaches, teammates, friends, and family, who have been by my side throughout this journey. Thank you to @UBCoachBurke and the https://t.co/tH4sMgJM0K</p>
+        </blockquote>
+      </article>
+    </section>
+    <h2 class="section-head">The whole journey</h2><section><ul class="timeline">
     <li class="tl-entry">
       <span class="tl-date">February 28, 2023</span>
       <div class="tl-body">
+        
         <p>Bumping my schedule up to the top of the feed excited to be heading to the #ECNLFL Showcase this weekend. 🌴⚽️🐊
 
 @ncsa @NcsaSoccer @PrepSoccer @TopDrawerSoccer @TheSoccerWire @ImCollegeSoccer @ImYouthSoccer
@@ -727,6 +357,7 @@ Next stop: VA
     <li class="tl-entry">
       <span class="tl-date">March 4, 2023</span>
       <div class="tl-body">
+        
         <p>Good first day.  Ended with a draw against CESA 2-2.  Ready for tomorrow&#x27;s match against NC Courage.   #ECNLFL https://t.co/S2LUuFBEl9</p>
         <a class="tw-photo-link" href="https://x.com/MaddyWc14/status/1631845698491613186" target="_blank" rel="noopener"><img class="tw-media" loading="lazy" src="media/1631845698491613186_0.jpg" alt=""></a>
       </div>
@@ -736,6 +367,7 @@ Next stop: VA
     <li class="tl-entry">
       <span class="tl-date">March 4, 2023</span>
       <div class="tl-body">
+        
         <p>Header and scoring opportunity highlight from yesterday at #ECNLFL 🌴⚽️🐊
 
 @ncsa @NcsaSoccer @TopDrawerSoccer @TheSoccerWire @ImCollegeSoccer @ImYouthSoccer
@@ -748,24 +380,27 @@ Next stop: VA
     <li class="tl-entry">
       <span class="tl-date">March 5, 2023</span>
       <div class="tl-body">
+        
         <p>A little header action at today&#x27;s match against VDA at the #ECNLFL https://t.co/UT3T8uaHXW</p>
         <a class="tw-photo-link" href="https://x.com/MaddyWc14/status/1632441128162148361" target="_blank" rel="noopener"><img class="tw-media" loading="lazy" src="media/1632441128162148361_0.jpg" alt=""></a>
       </div>
     </li>
     
 
-    <li class="tl-entry">
+    <li class="tl-entry is-hype">
       <span class="tl-date">March 15, 2023</span>
       <div class="tl-body">
+        <span class="tl-tag tag-hype">⚽ Hype</span>
         <p>Weather forced us to cancel practice, but the gym is always open!  #HWPO 💪⚽️💪 https://t.co/pXG1kmH0EA</p>
         <a class="tw-photo-link" href="https://x.com/MaddyWc14/status/1636144176252219392" target="_blank" rel="noopener"><img class="tw-media" loading="lazy" src="media/1636144176252219392_0.jpg" alt=""></a>
       </div>
     </li>
     
 
-    <li class="tl-entry">
+    <li class="tl-entry is-hype">
       <span class="tl-date">March 17, 2023</span>
       <div class="tl-body">
+        <span class="tl-tag tag-hype">⚽ Hype</span>
         <p>One week till @WCFC08ECNL competes in #JeffCup2023! Excited to show my skills &amp;amp; commitment.  Ladies, let&#x27;s win that title! 🏆⚽ 
 @jeffersoncup @ECNLgirls @TheECNL @TopDrawerSoccer @ImYouthSoccer @ImCollegeSoccer @NcsaSoccer @ncsa @DanLauria3 @WorldClassFC1 https://t.co/dbUcfCP4st</p>
         <a class="tw-photo-link" href="https://x.com/MaddyWc14/status/1636694587703017478" target="_blank" rel="noopener"><img class="tw-media" loading="lazy" src="media/1636694587703017478_0.jpg" alt=""></a>
@@ -773,9 +408,10 @@ Next stop: VA
     </li>
     
 
-    <li class="tl-entry">
+    <li class="tl-entry is-hype">
       <span class="tl-date">March 20, 2023</span>
       <div class="tl-body">
+        <span class="tl-tag tag-hype">⚽ Hype</span>
         <p>Another goal 🥅 from this weekend this time against Scorpions FC.  Great 3-0 win. @ECNLgirls @TheECNL @TopDrawerSoccer @ImYouthSoccer @ImCollegeSoccer @NcsaSoccer @ncsa @DanLauria3 @WorldClassFC1 https://t.co/OvQpoPLDwH</p>
         <figure class="tw-video"><video class="tw-media" controls preload="metadata" poster="media/1637781917687848960_0.jpg" playsinline><source src="media/1637781917687848960_0.mp4" type="video/mp4">Your browser cannot play this video.</video><a class="tw-source" href="https://x.com/MaddyWc14/status/1637781917687848960" target="_blank" rel="noopener">↗ open on X</a></figure>
       </div>
@@ -785,6 +421,7 @@ Next stop: VA
     <li class="tl-entry">
       <span class="tl-date">March 25, 2023</span>
       <div class="tl-body">
+        
         <p>#JeffCup23 
 ➡️FC Delco
 ⏲️8 am
@@ -798,6 +435,7 @@ Next stop: VA
     <li class="tl-entry">
       <span class="tl-date">March 25, 2023</span>
       <div class="tl-body">
+        
         <p>#JeffCup23 GAME 2 Today
 ➡️Richmond United
 ⏲️4:20 am
@@ -808,9 +446,10 @@ Next stop: VA
     </li>
     
 
-    <li class="tl-entry">
+    <li class="tl-entry is-hype">
       <span class="tl-date">March 25, 2023</span>
       <div class="tl-body">
+        <span class="tl-tag tag-hype">⚽ Hype</span>
         <p>My Goal 🥅from this morning&#x27;s game against FC Delco at #jeffcup23. Excellent passing from my teammates on this one! @jeffersoncup 
 @ECNLgirls @TheECNL @TopDrawerSoccer @ImYouthSoccer @NcsaSoccer @ncsa @DanLauria3 @WorldClassFC1 https://t.co/bgEXwEHDdE</p>
         <figure class="tw-video"><video class="tw-media" controls preload="metadata" poster="media/1639761849821298691_0.jpg" playsinline><source src="media/1639761849821298691_0.mp4" type="video/mp4">Your browser cannot play this video.</video><a class="tw-source" href="https://x.com/MaddyWc14/status/1639761849821298691" target="_blank" rel="noopener">↗ open on X</a></figure>
@@ -821,6 +460,7 @@ Next stop: VA
     <li class="tl-entry">
       <span class="tl-date">March 26, 2023</span>
       <div class="tl-body">
+        
         <p>#JeffCup23 GAME 3 Today
 ➡️Bethesda
 ⏲️8 am
@@ -834,6 +474,7 @@ Next stop: VA
     <li class="tl-entry">
       <span class="tl-date">March 28, 2023</span>
       <div class="tl-body">
+        
         <p>More pictures from @jeffersoncup this past weekend #JeffCup23 https://t.co/7PD9Rjm1iS</p>
         <a class="tw-photo-link" href="https://x.com/MaddyWc14/status/1640511023990943745" target="_blank" rel="noopener"><img class="tw-media" loading="lazy" src="media/1640511023990943745_0.jpg" alt=""></a>
         <a class="tw-photo-link" href="https://x.com/MaddyWc14/status/1640511023990943745" target="_blank" rel="noopener"><img class="tw-media" loading="lazy" src="media/1640511023990943745_1.jpg" alt=""></a>
@@ -846,15 +487,17 @@ Next stop: VA
     <li class="tl-entry">
       <span class="tl-date">March 30, 2023</span>
       <div class="tl-body">
+        
         <p>Throw Back Thursday June 2018 ⁦@WCFC08ECNL⁩ . #Squad #soccersisters https://t.co/KmcH2fOXOI</p>
         <a class="tw-photo-link" href="https://x.com/MaddyWc14/status/1641423485388857345" target="_blank" rel="noopener"><img class="tw-media" loading="lazy" src="media/1641423485388857345_0.jpg" alt=""></a>
       </div>
     </li>
     
 
-    <li class="tl-entry">
+    <li class="tl-entry is-hype">
       <span class="tl-date">April 2, 2023</span>
       <div class="tl-body">
+        <span class="tl-tag tag-hype">⚽ Hype</span>
         <p>Submitting this goal for March 2023 to the #ECNLKwickGoal Goal of the Month.
 
 @ECNLGirls 
@@ -868,6 +511,7 @@ Next stop: VA
     <li class="tl-entry">
       <span class="tl-date">April 16, 2023</span>
       <div class="tl-body">
+        
         <p>Today’s Match
 ➡️SUSA 2008 ECNL
 ⌚️9 am
@@ -879,9 +523,10 @@ Next stop: VA
     </li>
     
 
-    <li class="tl-entry">
+    <li class="tl-entry is-hype">
       <span class="tl-date">April 16, 2023</span>
       <div class="tl-body">
+        <span class="tl-tag tag-hype">⚽ Hype</span>
         <p>Pictures from our draw against SUSA today.  That one with the goalie ended up being a goal ⚽️🥅video highlight soon📽️ https://t.co/TUeMjTgFMN</p>
         <a class="tw-photo-link" href="https://x.com/MaddyWc14/status/1647687882419625984" target="_blank" rel="noopener"><img class="tw-media" loading="lazy" src="media/1647687882419625984_0.jpg" alt=""></a>
         <a class="tw-photo-link" href="https://x.com/MaddyWc14/status/1647687882419625984" target="_blank" rel="noopener"><img class="tw-media" loading="lazy" src="media/1647687882419625984_1.jpg" alt=""></a>
@@ -890,9 +535,10 @@ Next stop: VA
     </li>
     
 
-    <li class="tl-entry">
+    <li class="tl-entry is-hype">
       <span class="tl-date">April 17, 2023</span>
       <div class="tl-body">
+        <span class="tl-tag tag-hype">⚽ Hype</span>
         <p>My goal from today’s game against SUSA 2008 ECNL ⚽️🥅💪
 @ECNLgirls @TheECNL @TopDrawerSoccer @ImYouthSoccer @NcsaSoccer @ncsa @DanLauria3 @WorldClassFC1 https://t.co/JVTzqylob7</p>
         <figure class="tw-video"><video class="tw-media" controls preload="metadata" poster="media/1647761847049658368_0.jpg" playsinline><source src="media/1647761847049658368_0.mp4" type="video/mp4">Your browser cannot play this video.</video><a class="tw-source" href="https://x.com/MaddyWc14/status/1647761847049658368" target="_blank" rel="noopener">↗ open on X</a></figure>
@@ -900,18 +546,20 @@ Next stop: VA
     </li>
     
 
-    <li class="tl-entry">
+    <li class="tl-entry is-hype">
       <span class="tl-date">April 21, 2023</span>
       <div class="tl-body">
+        <span class="tl-tag tag-hype">⚽ Hype</span>
         <p>Help me take this home! 💪  retweet, like, and share my #ECNLkwikGoal 🥅⚽️of the month. @WCFC08ECNL @WorldClassFC1 @HHvarsitysports @hhblackhole @NcsaSoccer @ncsa</p>
         
       </div>
     </li>
     
 
-    <li class="tl-entry">
+    <li class="tl-entry is-hype">
       <span class="tl-date">May 8, 2023</span>
       <div class="tl-body">
+        <span class="tl-tag tag-hype">⚽ Hype</span>
         <p>Played at the Defensive Midfield position this weekend and had an opportunity to make a run during our game against FC Stars Blue resulting in a goal.  
 @ECNLgirls @TheECNL @TopDrawerSoccer @ImYouthSoccer @NcsaSoccer @ncsa @DanLauria3 @WorldClassFC1 @CoachKateNCSA  @WCFC08ECNL https://t.co/nPIzGesMVA</p>
         <figure class="tw-video"><video class="tw-media" controls preload="metadata" poster="media/1655521555172950019_0.jpg" playsinline><source src="media/1655521555172950019_0.mp4" type="video/mp4">Your browser cannot play this video.</video><a class="tw-source" href="https://x.com/MaddyWc14/status/1655521555172950019" target="_blank" rel="noopener">↗ open on X</a></figure>
@@ -919,9 +567,10 @@ Next stop: VA
     </li>
     
 
-    <li class="tl-entry">
+    <li class="tl-entry is-highlight">
       <span class="tl-date">May 19, 2023</span>
       <div class="tl-body">
+        <span class="tl-tag tag-highlight">★ Highlight</span>
         <p>Excited to be playing at the @ECNLgirls New Jersey Showcase next weekend against some great competition!
 @ECNLgirls @TheECNL @TopDrawerSoccer @ImYouthSoccer @NcsaSoccer @ncsa @DanLauria3 @WorldClassFC1 @CoachKateNCSA  @WCFC08ECNL https://t.co/8Pv2VsQAmr</p>
         <a class="tw-photo-link" href="https://x.com/MaddyWc14/status/1659533093600993285" target="_blank" rel="noopener"><img class="tw-media" loading="lazy" src="media/1659533093600993285_0.jpg" alt=""></a>
@@ -929,18 +578,20 @@ Next stop: VA
     </li>
     
 
-    <li class="tl-entry">
+    <li class="tl-entry is-hype">
       <span class="tl-date">May 27, 2023</span>
       <div class="tl-body">
+        <span class="tl-tag tag-hype">⚽ Hype</span>
         <p>First game results 2-0 win! 💪 https://t.co/EEfmAiW97s</p>
         <a class="tw-photo-link" href="https://x.com/MaddyWc14/status/1662537542518882306" target="_blank" rel="noopener"><img class="tw-media" loading="lazy" src="media/1662537542518882306_0.jpg" alt=""></a>
       </div>
     </li>
     
 
-    <li class="tl-entry">
+    <li class="tl-entry is-hype">
       <span class="tl-date">May 28, 2023</span>
       <div class="tl-body">
+        <span class="tl-tag tag-hype">⚽ Hype</span>
         <p>Another win today.  Rolling 💪⚽️💪@WCFC08ECNL https://t.co/G88359s44Q</p>
         <a class="tw-photo-link" href="https://x.com/MaddyWc14/status/1662938601166974977" target="_blank" rel="noopener"><img class="tw-media" loading="lazy" src="media/1662938601166974977_0.jpg" alt=""></a>
       </div>
@@ -950,6 +601,7 @@ Next stop: VA
     <li class="tl-entry">
       <span class="tl-date">June 3, 2023</span>
       <div class="tl-body">
+        
         <p>Highlights from #ECNLNJ:
 📽️Pipeline (2-0) - https://t.co/geezFvkxeI
 📽️Arlington (2-0) - https://t.co/2waiDMGriA
@@ -960,9 +612,10 @@ Next stop: VA
     </li>
     
 
-    <li class="tl-entry">
+    <li class="tl-entry is-hype">
       <span class="tl-date">June 19, 2023</span>
       <div class="tl-body">
+        <span class="tl-tag tag-hype">⚽ Hype</span>
         <p>Heading West to #ECNLPlayoffs ⚽️🌴🏆
 🗓️- https://t.co/01LuHLeJt2
 
@@ -972,9 +625,10 @@ Next stop: VA
     </li>
     
 
-    <li class="tl-entry">
+    <li class="tl-entry is-hype">
       <span class="tl-date">December 9, 2023</span>
       <div class="tl-body">
+        <span class="tl-tag tag-hype">⚽ Hype</span>
         <p>WCFC 2008 with the 3-2 win🙌💪 way to start the season. @ECNLgirls @ImYouthSoccer @WorldClassFC1 @TopDrawerSoccer @PrepSoccer @TheSoccerWire</p>
         
       </div>
@@ -984,6 +638,7 @@ Next stop: VA
     <li class="tl-entry">
       <span class="tl-date">December 27, 2023</span>
       <div class="tl-body">
+        
         <p>I will be at @ECNLgirls #ECNLFL 🌞🌴.  Schedule 📅and highlights 🎥 from Nov/Dec ECNL games are below.  Come see me and the @WCFC08ECNL girls!
 🎥Highlights-  https://t.co/m4eJ9rwjW3
 @ImYouthSoccer @PrepSoccer @TopDrawerSoccer @TheSoccerWire  @TheECNL @NcsaSoccer @CoachKateNCSA https://t.co/DAABRzrLP1</p>
@@ -995,6 +650,7 @@ Next stop: VA
     <li class="tl-entry">
       <span class="tl-date">January 2, 2024</span>
       <div class="tl-body">
+        
         <p>Less than 1 week till @ECNLgirls #ECNLFL. I look forward to seeing all the college coaches and some great games with top competition.  Recent ECNL game highlights -  https://t.co/m4eJ9rvM6v
 @ImYouthSoccer
 @PrepSoccer
@@ -1007,18 +663,20 @@ Next stop: VA
     </li>
     
 
-    <li class="tl-entry">
+    <li class="tl-entry is-hype">
       <span class="tl-date">January 7, 2024</span>
       <div class="tl-body">
+        <span class="tl-tag tag-hype">⚽ Hype</span>
         <p>1st win down.  Great job @WCFC08ECNL 💪.  Now let’s get ready for the next match!  Detail below: https://t.co/HxUOg1EUlB</p>
         <a class="tw-photo-link" href="https://x.com/MaddyWc14/status/1744030548991910250" target="_blank" rel="noopener"><img class="tw-media" loading="lazy" src="media/1744030548991910250_0.jpg" alt=""></a>
       </div>
     </li>
     
 
-    <li class="tl-entry">
+    <li class="tl-entry is-hype">
       <span class="tl-date">January 8, 2024</span>
       <div class="tl-body">
+        <span class="tl-tag tag-hype">⚽ Hype</span>
         <p>Another great win today by @WCFC08ECNL let’s finish this tomorrow #ECNLFL. Details below for match 3: https://t.co/qANr6NRZVC</p>
         <a class="tw-photo-link" href="https://x.com/MaddyWc14/status/1744405997328740515" target="_blank" rel="noopener"><img class="tw-media" loading="lazy" src="media/1744405997328740515_0.jpg" alt=""></a>
       </div>
@@ -1028,15 +686,17 @@ Next stop: VA
     <li class="tl-entry">
       <span class="tl-date">January 10, 2024</span>
       <div class="tl-body">
+        
         <p>So much fun can’t wait till Dallas!  Big thanks to @ECNLgirls and the coaches who attended for a great event.</p>
         
       </div>
     </li>
     
 
-    <li class="tl-entry">
+    <li class="tl-entry is-hype">
       <span class="tl-date">January 14, 2024</span>
       <div class="tl-body">
+        <span class="tl-tag tag-hype">⚽ Hype</span>
         <p>@ECNLgirls #ECNLFL @WCFC08ECNL 
 
 Game Highlights are up 🎥 - https://t.co/e7D0UPXN8F
@@ -1050,6 +710,7 @@ Next Stop #ECNLDALLAS 🤠💪 https://t.co/Ub7gWmwdnl</p>
     <li class="tl-entry">
       <span class="tl-date">February 8, 2024</span>
       <div class="tl-body">
+        
         <p>Ready to hit the field at #ECNLDallas next weekend! Check out my schedule and come support the squad @WCFC08ECNL at Toyota Soccer Center! 🏟️ Let&#x27;s make some noise! 📣
 
 🗓️ Schedule:
@@ -1064,15 +725,17 @@ Next Stop #ECNLDALLAS 🤠💪 https://t.co/Ub7gWmwdnl</p>
     <li class="tl-entry">
       <span class="tl-date">February 17, 2024</span>
       <div class="tl-body">
+        
         <p>First Match Today @ 🤠#ECNLDTX https://t.co/uI7u9mQOOL</p>
         <a class="tw-photo-link" href="https://x.com/MaddyWc14/status/1758852809506627888" target="_blank" rel="noopener"><img class="tw-media" loading="lazy" src="media/1758852809506627888_0.jpg" alt=""></a>
       </div>
     </li>
     
 
-    <li class="tl-entry">
+    <li class="tl-entry is-hype">
       <span class="tl-date">February 17, 2024</span>
       <div class="tl-body">
+        <span class="tl-tag tag-hype">⚽ Hype</span>
         <p>1st Match down with a 3-0 win at #ECNLDTX  great job by the squad @WCFC08ECNL 💪. https://t.co/qqhGRmYQCG</p>
         <a class="tw-photo-link" href="https://x.com/MaddyWc14/status/1758979318749765716" target="_blank" rel="noopener"><img class="tw-media" loading="lazy" src="media/1758979318749765716_0.jpg" alt=""></a>
       </div>
@@ -1082,15 +745,17 @@ Next Stop #ECNLDALLAS 🤠💪 https://t.co/Ub7gWmwdnl</p>
     <li class="tl-entry">
       <span class="tl-date">February 18, 2024</span>
       <div class="tl-body">
+        
         <p>Schedule change for tomorrow 9:00am.  Glad its warm here 🥶 #ECNLDTX 😂🤠⚽️ https://t.co/GQsV8t1GGd</p>
         <a class="tw-photo-link" href="https://x.com/MaddyWc14/status/1759065779113169324" target="_blank" rel="noopener"><img class="tw-media" loading="lazy" src="media/1759065779113169324_0.jpg" alt=""></a>
       </div>
     </li>
     
 
-    <li class="tl-entry">
+    <li class="tl-entry is-hype">
       <span class="tl-date">February 19, 2024</span>
       <div class="tl-body">
+        <span class="tl-tag tag-hype">⚽ Hype</span>
         <p>Added another win 💪this afternoon at #ECNLDTX 🤠finishing the showcase with 2 wins and 1 draw.  Now back to ✈️ NJ/NY to re-start the spring season with @WCFC08ECNL https://t.co/KH6TOqyMFE</p>
         <a class="tw-photo-link" href="https://x.com/MaddyWc14/status/1759692607104458898" target="_blank" rel="noopener"><img class="tw-media" loading="lazy" src="media/1759692607104458898_0.jpg" alt=""></a>
       </div>
@@ -1100,6 +765,7 @@ Next Stop #ECNLDALLAS 🤠💪 https://t.co/Ub7gWmwdnl</p>
     <li class="tl-entry">
       <span class="tl-date">February 20, 2024</span>
       <div class="tl-body">
+        
         <p>Great to arrive home from #ECNLDTX and have some mail waiting from @TerrierWSOC. Thanks, coach @casbro7 🐾⚽️!
 
 @TopDrawerSoccer
@@ -1116,6 +782,7 @@ Next Stop #ECNLDALLAS 🤠💪 https://t.co/Ub7gWmwdnl</p>
     <li class="tl-entry">
       <span class="tl-date">February 24, 2024</span>
       <div class="tl-body">
+        
         <p>ECNL Dallas 2024 Highlight Video is up
 
 🎥- https://t.co/k4PZ5jaaTl
@@ -1137,6 +804,7 @@ Next Stop #ECNLDALLAS 🤠💪 https://t.co/Ub7gWmwdnl</p>
     <li class="tl-entry">
       <span class="tl-date">March 1, 2024</span>
       <div class="tl-body">
+        
         <p>Just got a sneak peek👀 into Binghamton University&#x27;s world.  Thanks for the✉️mail @BinghamtonWSOC ⚽️and coach @NeelBhatta1 Looking to learn more.
 
 @TopDrawerSoccer @TheSoccerWire @ImYouthSoccer @NcsaSoccer @WorldClassFC1 @WCFC08ECNL https://t.co/FGJHmcxObA</p>
@@ -1148,6 +816,7 @@ Next Stop #ECNLDALLAS 🤠💪 https://t.co/Ub7gWmwdnl</p>
     <li class="tl-entry">
       <span class="tl-date">March 8, 2024</span>
       <div class="tl-body">
+        
         <p>Thanks @TheSoccerWire for the ✍️ recognition as a player to watch @jeffersoncup 2024. 🔶 #jeffcup24
 
 @TheECNL
@@ -1161,9 +830,10 @@ Next Stop #ECNLDALLAS 🤠💪 https://t.co/Ub7gWmwdnl</p>
     </li>
     
 
-    <li class="tl-entry">
+    <li class="tl-entry is-hype">
       <span class="tl-date">March 8, 2024</span>
       <div class="tl-body">
+        <span class="tl-tag tag-hype">⚽ Hype</span>
         <p>Kicking off the @jeffersoncup 2024 with a bang! Catch me in action with @WCFC08ECNL, ready to dominate the Championship Bracket! 💪⚽️
 
 📆 Schedule:
@@ -1178,6 +848,7 @@ Next Stop #ECNLDALLAS 🤠💪 https://t.co/Ub7gWmwdnl</p>
     <li class="tl-entry">
       <span class="tl-date">March 9, 2024</span>
       <div class="tl-body">
+        
         <p>Today’s Match 
 ➡️FSA ECNL
 ⌚️1:45 pm
@@ -1190,9 +861,10 @@ Next Stop #ECNLDALLAS 🤠💪 https://t.co/Ub7gWmwdnl</p>
     </li>
     
 
-    <li class="tl-entry">
+    <li class="tl-entry is-hype">
       <span class="tl-date">March 9, 2024</span>
       <div class="tl-body">
+        <span class="tl-tag tag-hype">⚽ Hype</span>
         <p>Great 3-0 win today by @WCFC08ECNL 💪⚽️ Let’s keep it up. Next match tomorrow 9:00am. https://t.co/4ZM5YmzcBz</p>
         <a class="tw-photo-link" href="https://x.com/MaddyWc14/status/1766581035729293707" target="_blank" rel="noopener"><img class="tw-media" loading="lazy" src="media/1766581035729293707_0.jpg" alt=""></a>
       </div>
@@ -1202,6 +874,7 @@ Next Stop #ECNLDALLAS 🤠💪 https://t.co/Ub7gWmwdnl</p>
     <li class="tl-entry">
       <span class="tl-date">March 10, 2024</span>
       <div class="tl-body">
+        
         <p>Tomorrow’s Match 
 ➡️Scorpions ECNL
 ⌚️9 am
@@ -1217,6 +890,7 @@ Next Stop #ECNLDALLAS 🤠💪 https://t.co/Ub7gWmwdnl</p>
     <li class="tl-entry">
       <span class="tl-date">March 10, 2024</span>
       <div class="tl-body">
+        
         <p>Some action shots from today’s Scorpions game. https://t.co/gtpRUdU4dD</p>
         <a class="tw-photo-link" href="https://x.com/MaddyWc14/status/1766896741293477892" target="_blank" rel="noopener"><img class="tw-media" loading="lazy" src="media/1766896741293477892_0.jpg" alt=""></a>
         <a class="tw-photo-link" href="https://x.com/MaddyWc14/status/1766896741293477892" target="_blank" rel="noopener"><img class="tw-media" loading="lazy" src="media/1766896741293477892_1.jpg" alt=""></a>
@@ -1229,6 +903,7 @@ Next Stop #ECNLDALLAS 🤠💪 https://t.co/Ub7gWmwdnl</p>
     <li class="tl-entry">
       <span class="tl-date">March 12, 2024</span>
       <div class="tl-body">
+        
         <p>Happy to get more mail 📫 today from @KUWSoccer Thanks coach Lie, @TylerSmaha , @TiffHansenKU #RockChalk 🔴🔵 Looking 👀 forward to learning more about KU!
 @TopDrawerSoccer @TheSoccerWire @ImYouthSoccer @NcsaSoccer @WorldClassFC1 @WCFC08ECNL https://t.co/pnyuhjquwT</p>
         <a class="tw-photo-link" href="https://x.com/MaddyWc14/status/1767680778559693295" target="_blank" rel="noopener"><img class="tw-media" loading="lazy" src="media/1767680778559693295_0.jpg" alt=""></a>
@@ -1239,6 +914,7 @@ Next Stop #ECNLDALLAS 🤠💪 https://t.co/Ub7gWmwdnl</p>
     <li class="tl-entry">
       <span class="tl-date">March 15, 2024</span>
       <div class="tl-body">
+        
         <p>Match Day
 ➡️TSJ FC
 ⌚️11:20 am
@@ -1249,18 +925,20 @@ Next Stop #ECNLDALLAS 🤠💪 https://t.co/Ub7gWmwdnl</p>
     </li>
     
 
-    <li class="tl-entry">
+    <li class="tl-entry is-hype">
       <span class="tl-date">March 15, 2024</span>
       <div class="tl-body">
+        <span class="tl-tag tag-hype">⚽ Hype</span>
         <p>Happy to put a Win on the board with @WCFC08ECNL in day 1 Jefferson Cup 2024. https://t.co/Fm0h3fbUWB</p>
         <a class="tw-photo-link" href="https://x.com/MaddyWc14/status/1768694517362725153" target="_blank" rel="noopener"><img class="tw-media" loading="lazy" src="media/1768694517362725153_0.jpg" alt=""></a>
       </div>
     </li>
     
 
-    <li class="tl-entry">
+    <li class="tl-entry is-hype">
       <span class="tl-date">March 15, 2024</span>
       <div class="tl-body">
+        <span class="tl-tag tag-hype">⚽ Hype</span>
         <p>Some action shots from today’s 3-0 win at #jeffcup24
 @jeffersoncup @TheECNL @ECNLgirls @TopDrawerSoccer @TheSoccerWire @ImYouthSoccer @NcsaSoccer @WorldClassFC1 @WCFC08ECNL https://t.co/qoRo3ozpBS</p>
         <a class="tw-photo-link" href="https://x.com/MaddyWc14/status/1768731257700004172" target="_blank" rel="noopener"><img class="tw-media" loading="lazy" src="media/1768731257700004172_0.jpg" alt=""></a>
@@ -1274,6 +952,7 @@ Next Stop #ECNLDALLAS 🤠💪 https://t.co/Ub7gWmwdnl</p>
     <li class="tl-entry">
       <span class="tl-date">March 16, 2024</span>
       <div class="tl-body">
+        
         <p>Match Day
 ➡️NC Courage 
 ⌚️9:40 am
@@ -1287,6 +966,7 @@ Next Stop #ECNLDALLAS 🤠💪 https://t.co/Ub7gWmwdnl</p>
     <li class="tl-entry">
       <span class="tl-date">March 16, 2024</span>
       <div class="tl-body">
+        
         <p>Tough defensive game ending in a 1-1 draw.  Tomorrow’s game is 8:00am 🌅 https://t.co/fY4MG60Udv</p>
         <a class="tw-photo-link" href="https://x.com/MaddyWc14/status/1769035352839262556" target="_blank" rel="noopener"><img class="tw-media" loading="lazy" src="media/1769035352839262556_0.jpg" alt=""></a>
       </div>
@@ -1296,6 +976,7 @@ Next Stop #ECNLDALLAS 🤠💪 https://t.co/Ub7gWmwdnl</p>
     <li class="tl-entry">
       <span class="tl-date">March 16, 2024</span>
       <div class="tl-body">
+        
         <p>Some action shots from today’s 1-1 draw at #jeffcup24
 @jeffersoncup @TheECNL @ECNLgirls @TopDrawerSoccer @TheSoccerWire @ImYouthSoccer @NcsaSoccer @WorldClassFC1 @WCFC08ECNL https://t.co/Rbb1tj9oV7</p>
         <a class="tw-photo-link" href="https://x.com/MaddyWc14/status/1769085436243141055" target="_blank" rel="noopener"><img class="tw-media" loading="lazy" src="media/1769085436243141055_0.jpg" alt=""></a>
@@ -1309,6 +990,7 @@ Next Stop #ECNLDALLAS 🤠💪 https://t.co/Ub7gWmwdnl</p>
     <li class="tl-entry">
       <span class="tl-date">March 17, 2024</span>
       <div class="tl-body">
+        
         <p>Time for bed tomorrow’s game is bright and early against some top competition.  Rise &amp;amp; Shine ☀️⚽️
 ➡️Penn Fusion
 ⌚️8:00 am
@@ -1322,15 +1004,17 @@ Next Stop #ECNLDALLAS 🤠💪 https://t.co/Ub7gWmwdnl</p>
     <li class="tl-entry">
       <span class="tl-date">March 17, 2024</span>
       <div class="tl-body">
+        
         <p>Finished out #jeffcup24 with another draw 3-3 against Penn Fusion. https://t.co/ifkOegNj28</p>
         <a class="tw-photo-link" href="https://x.com/MaddyWc14/status/1769414026637766715" target="_blank" rel="noopener"><img class="tw-media" loading="lazy" src="media/1769414026637766715_0.jpg" alt=""></a>
       </div>
     </li>
     
 
-    <li class="tl-entry">
+    <li class="tl-entry is-highlight">
       <span class="tl-date">March 17, 2024</span>
       <div class="tl-body">
+        <span class="tl-tag tag-highlight">★ Highlight</span>
         <p>Some action shots from today’s 3-3 draw against Penn Fusion at #jeffcup24
 @jeffersoncup @TheECNL @ECNLgirls @TopDrawerSoccer @TheSoccerWire @ImYouthSoccer @NcsaSoccer @WorldClassFC1 @WCFC08ECNL https://t.co/jr8D6qNbS5</p>
         <a class="tw-photo-link" href="https://x.com/MaddyWc14/status/1769489728867365095" target="_blank" rel="noopener"><img class="tw-media" loading="lazy" src="media/1769489728867365095_0.jpg" alt=""></a>
@@ -1341,9 +1025,10 @@ Next Stop #ECNLDALLAS 🤠💪 https://t.co/Ub7gWmwdnl</p>
     </li>
     
 
-    <li class="tl-entry">
+    <li class="tl-entry is-highlight">
       <span class="tl-date">March 18, 2024</span>
       <div class="tl-body">
+        <span class="tl-tag tag-highlight">★ Highlight</span>
         <p>🌟 Just dropped: My #jeffcup24 highlights are live! Featuring a standout tackle from the NC Courage game below. Check out the full highlight reel here: Jeff Cup 2024 Highlights - https://t.co/AGkA5gsTjC 🚀
 @jeffersoncup @TheECNL @ECNLgirls @TopDrawerSoccer @TheSoccerWire https://t.co/6qTAR6NVkB</p>
         <figure class="tw-video"><video class="tw-media" controls preload="metadata" poster="media/1769839562170282446_0.jpg" playsinline><source src="media/1769839562170282446_0.mp4" type="video/mp4">Your browser cannot play this video.</video><a class="tw-source" href="https://x.com/MaddyWc14/status/1769839562170282446" target="_blank" rel="noopener">↗ open on X</a></figure>
@@ -1354,6 +1039,7 @@ Next Stop #ECNLDALLAS 🤠💪 https://t.co/Ub7gWmwdnl</p>
     <li class="tl-entry">
       <span class="tl-date">March 21, 2024</span>
       <div class="tl-body">
+        
         <p>Thanks @ImYouthSoccer  for including me in the Top Players Class of 2026 list!</p>
         
       </div>
@@ -1363,6 +1049,7 @@ Next Stop #ECNLDALLAS 🤠💪 https://t.co/Ub7gWmwdnl</p>
     <li class="tl-entry">
       <span class="tl-date">March 25, 2024</span>
       <div class="tl-body">
+        
         <p>Absolutely pumped to get my hands on some mail from @wvuwomenssoccer! Big shoutout to Coach @WVUIzzoBrown, Coach @LisaStoiaWVU, and Coach @_EricBeltran! Ready to dive in and see how I can fit into the ‘Mountaineer spirit’ that keeps WVU athletics climbing. #HailWV
 @ECNLgirls https://t.co/BSpJYYaNa6</p>
         <a class="tw-photo-link" href="https://x.com/MaddyWc14/status/1772368521961386467" target="_blank" rel="noopener"><img class="tw-media" loading="lazy" src="media/1772368521961386467_0.jpg" alt=""></a>
@@ -1373,6 +1060,7 @@ Next Stop #ECNLDALLAS 🤠💪 https://t.co/Ub7gWmwdnl</p>
     <li class="tl-entry">
       <span class="tl-date">March 28, 2024</span>
       <div class="tl-body">
+        
         <p>Received something special in the mail from @Bucknell_WSOC! thanks to Coach Cook, Coach @reamieeee, and Coach @PJsteiner0 for the invite. Can’t wait to learn more about the program! #raybucknell 🦬
 @ECNLgirls @ImYouthSoccer @TheSoccerWire @TopDrawerSoccer @NcsaSoccer https://t.co/5tcaDjj0sQ</p>
         <a class="tw-photo-link" href="https://x.com/MaddyWc14/status/1773452879560417419" target="_blank" rel="noopener"><img class="tw-media" loading="lazy" src="media/1773452879560417419_0.jpg" alt=""></a>
@@ -1380,9 +1068,10 @@ Next Stop #ECNLDALLAS 🤠💪 https://t.co/Ub7gWmwdnl</p>
     </li>
     
 
-    <li class="tl-entry">
+    <li class="tl-entry is-hype">
       <span class="tl-date">April 6, 2024</span>
       <div class="tl-body">
+        <span class="tl-tag tag-hype">⚽ Hype</span>
         <p>Check it out! 🔥 Our @WCFC08ECNL squad made it into the top 25 teams in the country, according to @TopDrawerSoccer! 😎 We&#x27;ve been grinding, and it&#x27;s awesome to see our hard work getting noticed. 💪 
 #WeAreWCFC @ECNLgirls @ImYouthSoccer  @NcsaSoccer @WorldClassFC1</p>
         
@@ -1393,6 +1082,7 @@ Next Stop #ECNLDALLAS 🤠💪 https://t.co/Ub7gWmwdnl</p>
     <li class="tl-entry">
       <span class="tl-date">April 13, 2024</span>
       <div class="tl-body">
+        
         <p>Game Day!
 ➡️FC Stars White ECNL
 ⌚️2:15 pm
@@ -1405,9 +1095,10 @@ Next Stop #ECNLDALLAS 🤠💪 https://t.co/Ub7gWmwdnl</p>
     </li>
     
 
-    <li class="tl-entry">
+    <li class="tl-entry is-hype">
       <span class="tl-date">April 13, 2024</span>
       <div class="tl-body">
+        <span class="tl-tag tag-hype">⚽ Hype</span>
         <p>2-0 Win - Tomorrow FC Stars Blue @ 3pm https://t.co/Vry5KUbTWb</p>
         <a class="tw-photo-link" href="https://x.com/MaddyWc14/status/1779259697511514279" target="_blank" rel="noopener"><img class="tw-media" loading="lazy" src="media/1779259697511514279_0.jpg" alt=""></a>
       </div>
@@ -1417,6 +1108,7 @@ Next Stop #ECNLDALLAS 🤠💪 https://t.co/Ub7gWmwdnl</p>
     <li class="tl-entry">
       <span class="tl-date">April 14, 2024</span>
       <div class="tl-body">
+        
         <p>Game Day!
 ➡️FC Stars Blue ECNL
 ⌚️3:00 pm
@@ -1429,18 +1121,20 @@ Next Stop #ECNLDALLAS 🤠💪 https://t.co/Ub7gWmwdnl</p>
     </li>
     
 
-    <li class="tl-entry">
+    <li class="tl-entry is-hype">
       <span class="tl-date">April 14, 2024</span>
       <div class="tl-body">
+        <span class="tl-tag tag-hype">⚽ Hype</span>
         <p>My goal in yesterday’s game against FC Stars White @TheECNL @ECNLgirls @TopDrawerSoccer @TheSoccerWire @ImYouthSoccer @NcsaSoccer @WorldClassFC1 @WCFC08ECNL https://t.co/NLHqsOMjdE</p>
         <figure class="tw-video"><video class="tw-media" controls preload="metadata" poster="media/1779513159767761186_0.jpg" playsinline><source src="media/1779513159767761186_0.mp4" type="video/mp4">Your browser cannot play this video.</video><a class="tw-source" href="https://x.com/MaddyWc14/status/1779513159767761186" target="_blank" rel="noopener">↗ open on X</a></figure>
       </div>
     </li>
     
 
-    <li class="tl-entry">
+    <li class="tl-entry is-hype">
       <span class="tl-date">April 14, 2024</span>
       <div class="tl-body">
+        <span class="tl-tag tag-hype">⚽ Hype</span>
         <p>Big win today against FC Stars Blue and 2 Ws for the weekend 💪 Moving ⬆️ the table!
 @TheECNL @ECNLgirls @TopDrawerSoccer @TheSoccerWire @ImYouthSoccer @NcsaSoccer @WorldClassFC1 @WCFC08ECNL https://t.co/pjdquc7XXf</p>
         <a class="tw-photo-link" href="https://x.com/MaddyWc14/status/1779618071788802088" target="_blank" rel="noopener"><img class="tw-media" loading="lazy" src="media/1779618071788802088_0.jpg" alt=""></a>
@@ -1451,6 +1145,7 @@ Next Stop #ECNLDALLAS 🤠💪 https://t.co/Ub7gWmwdnl</p>
     <li class="tl-entry">
       <span class="tl-date">April 16, 2024</span>
       <div class="tl-body">
+        
         <p>Some📽️highlights from the past weekend at FC Stars @TheECNL @ECNLgirls @TopDrawerSoccer @TheSoccerWire @ImYouthSoccer @NcsaSoccer @WorldClassFC1 @WCFC08ECNL https://t.co/vxOA2KutfH</p>
         <figure class="tw-video"><video class="tw-media" controls preload="metadata" poster="media/1780052195175485947_0.jpg" playsinline><source src="media/1780052195175485947_0.mp4" type="video/mp4">Your browser cannot play this video.</video><a class="tw-source" href="https://x.com/MaddyWc14/status/1780052195175485947" target="_blank" rel="noopener">↗ open on X</a></figure>
       </div>
@@ -1460,6 +1155,7 @@ Next Stop #ECNLDALLAS 🤠💪 https://t.co/Ub7gWmwdnl</p>
     <li class="tl-entry">
       <span class="tl-date">April 20, 2024</span>
       <div class="tl-body">
+        
         <p>Game Day!
 ➡️SUSA ECNL
 ⌚️4:00 pm
@@ -1472,9 +1168,10 @@ Next Stop #ECNLDALLAS 🤠💪 https://t.co/Ub7gWmwdnl</p>
     </li>
     
 
-    <li class="tl-entry">
+    <li class="tl-entry is-hype">
       <span class="tl-date">April 20, 2024</span>
       <div class="tl-body">
+        <span class="tl-tag tag-hype">⚽ Hype</span>
         <p>2-0 win against SUSA FC.  Tomorrow is East Meadow home at 10:45 am. https://t.co/UelaUkd3I3</p>
         <a class="tw-photo-link" href="https://x.com/MaddyWc14/status/1781815974900973835" target="_blank" rel="noopener"><img class="tw-media" loading="lazy" src="media/1781815974900973835_0.jpg" alt=""></a>
       </div>
@@ -1484,6 +1181,7 @@ Next Stop #ECNLDALLAS 🤠💪 https://t.co/Ub7gWmwdnl</p>
     <li class="tl-entry">
       <span class="tl-date">April 21, 2024</span>
       <div class="tl-body">
+        
         <p>Game Day!
 ➡️East Meadow ECNL
 ⌚️10:45 AM
@@ -1496,18 +1194,20 @@ Next Stop #ECNLDALLAS 🤠💪 https://t.co/Ub7gWmwdnl</p>
     </li>
     
 
-    <li class="tl-entry">
+    <li class="tl-entry is-hype">
       <span class="tl-date">April 21, 2024</span>
       <div class="tl-body">
+        <span class="tl-tag tag-hype">⚽ Hype</span>
         <p>3-0 win today making it 2 wins and clean sheets for this weekend! https://t.co/jmvEhjdbPi</p>
         <a class="tw-photo-link" href="https://x.com/MaddyWc14/status/1782100866779988282" target="_blank" rel="noopener"><img class="tw-media" loading="lazy" src="media/1782100866779988282_0.jpg" alt=""></a>
       </div>
     </li>
     
 
-    <li class="tl-entry">
+    <li class="tl-entry is-highlight">
       <span class="tl-date">April 21, 2024</span>
       <div class="tl-body">
+        <span class="tl-tag tag-highlight">★ Highlight</span>
         <p>My goal from today against East Meadow and a few other pics from the weekend. @TheECNL @ECNLgirls @TopDrawerSoccer @TheSoccerWire @ImYouthSoccer @NcsaSoccer @WorldClassFC1 @WCFC08ECNL https://t.co/T2yRwH3BEi</p>
         <figure class="tw-video"><video class="tw-media" controls preload="metadata" poster="media/1782145583655903546_0.jpg" playsinline><source src="media/1782145583655903546_0.mp4" type="video/mp4">Your browser cannot play this video.</video><a class="tw-source" href="https://x.com/MaddyWc14/status/1782145583655903546" target="_blank" rel="noopener">↗ open on X</a></figure>
         <a class="tw-photo-link" href="https://x.com/MaddyWc14/status/1782145583655903546" target="_blank" rel="noopener"><img class="tw-media" loading="lazy" src="media/1782145583655903546_1.jpg" alt=""></a>
@@ -1520,6 +1220,7 @@ Next Stop #ECNLDALLAS 🤠💪 https://t.co/Ub7gWmwdnl</p>
     <li class="tl-entry">
       <span class="tl-date">April 27, 2024</span>
       <div class="tl-body">
+        
         <p>Game Day!
 ➡️FSA ECNL
 ⌚️2:30 PM
@@ -1535,6 +1236,7 @@ Next Stop #ECNLDALLAS 🤠💪 https://t.co/Ub7gWmwdnl</p>
     <li class="tl-entry">
       <span class="tl-date">April 27, 2024</span>
       <div class="tl-body">
+        
         <p>Ended the day with a 1-1 draw. https://t.co/DQMNrVmQ2p</p>
         <figure class="tw-video"><video class="tw-media" controls preload="metadata" poster="media/1784317835763765689_0.jpg" playsinline><source src="media/1784317835763765689_0.mp4" type="video/mp4">Your browser cannot play this video.</video><a class="tw-source" href="https://x.com/MaddyWc14/status/1784317835763765689" target="_blank" rel="noopener">↗ open on X</a></figure>
       </div>
@@ -1544,6 +1246,7 @@ Next Stop #ECNLDALLAS 🤠💪 https://t.co/Ub7gWmwdnl</p>
     <li class="tl-entry">
       <span class="tl-date">April 28, 2024</span>
       <div class="tl-body">
+        
         <p>Game Day!
 ➡️Scorpions ECNL
 ⌚️12:45 PM
@@ -1555,18 +1258,20 @@ Next Stop #ECNLDALLAS 🤠💪 https://t.co/Ub7gWmwdnl</p>
     </li>
     
 
-    <li class="tl-entry">
+    <li class="tl-entry is-hype">
       <span class="tl-date">April 28, 2024</span>
       <div class="tl-body">
+        <span class="tl-tag tag-hype">⚽ Hype</span>
         <p>Full Time 2-1 Win for today 💪 https://t.co/O9sNb0wdOJ</p>
         <figure class="tw-video"><video class="tw-media" controls preload="metadata" poster="media/1784654765143560248_0.jpg" playsinline><source src="media/1784654765143560248_0.mp4" type="video/mp4">Your browser cannot play this video.</video><a class="tw-source" href="https://x.com/MaddyWc14/status/1784654765143560248" target="_blank" rel="noopener">↗ open on X</a></figure>
       </div>
     </li>
     
 
-    <li class="tl-entry">
+    <li class="tl-entry is-hype">
       <span class="tl-date">April 29, 2024</span>
       <div class="tl-body">
+        <span class="tl-tag tag-hype">⚽ Hype</span>
         <p>Check out these shots from our latest matches! 📸⚽ FSA was a  1-1 draw and we took a 2-1 victory against Scorpions FC. Amazing teamwork, as always, @WCFC08ECNL! Up next, we&#x27;re hosting FC Stars Blue and White. It&#x27;s a close race in the New England Conference—every game counts! https://t.co/dvDvx9qQNt</p>
         <a class="tw-photo-link" href="https://x.com/MaddyWc14/status/1785015962971865582" target="_blank" rel="noopener"><img class="tw-media" loading="lazy" src="media/1785015962971865582_0.jpg" alt=""></a>
         <a class="tw-photo-link" href="https://x.com/MaddyWc14/status/1785015962971865582" target="_blank" rel="noopener"><img class="tw-media" loading="lazy" src="media/1785015962971865582_1.jpg" alt=""></a>
@@ -1579,6 +1284,7 @@ Next Stop #ECNLDALLAS 🤠💪 https://t.co/Ub7gWmwdnl</p>
     <li class="tl-entry">
       <span class="tl-date">May 4, 2024</span>
       <div class="tl-body">
+        
         <p>Game Day!
 ➡️FC Stars Blue ECNL
 ⌚️12:30 PM
@@ -1593,6 +1299,7 @@ Next Stop #ECNLDALLAS 🤠💪 https://t.co/Ub7gWmwdnl</p>
     <li class="tl-entry">
       <span class="tl-date">May 4, 2024</span>
       <div class="tl-body">
+        
         <p>Hard fought game, but we didn’t come out on top.  FC Stars White tomorrow. https://t.co/G3Z27yNoo9</p>
         <figure class="tw-video"><video class="tw-media" controls preload="metadata" poster="media/1786837451115253868_0.jpg" playsinline><source src="media/1786837451115253868_0.mp4" type="video/mp4">Your browser cannot play this video.</video><a class="tw-source" href="https://x.com/MaddyWc14/status/1786837451115253868" target="_blank" rel="noopener">↗ open on X</a></figure>
       </div>
@@ -1602,6 +1309,7 @@ Next Stop #ECNLDALLAS 🤠💪 https://t.co/Ub7gWmwdnl</p>
     <li class="tl-entry">
       <span class="tl-date">May 5, 2024</span>
       <div class="tl-body">
+        
         <p>Game Day!
 ➡️FC Stars White ECNL
 ⌚️4:00 PM
@@ -1616,6 +1324,7 @@ Next Stop #ECNLDALLAS 🤠💪 https://t.co/Ub7gWmwdnl</p>
     <li class="tl-entry">
       <span class="tl-date">May 5, 2024</span>
       <div class="tl-body">
+        
         <p>Check out these shots from our latest match against FC Stars Blue! 📸⚽
 @TheECNL @ECNLgirls @TopDrawerSoccer @TheSoccerWire @ImYouthSoccer @NcsaSoccer @WorldClassFC1 https://t.co/qyrymOeGd4</p>
         <a class="tw-photo-link" href="https://x.com/MaddyWc14/status/1787145657444184469" target="_blank" rel="noopener"><img class="tw-media" loading="lazy" src="media/1787145657444184469_0.jpg" alt=""></a>
@@ -1626,9 +1335,10 @@ Next Stop #ECNLDALLAS 🤠💪 https://t.co/Ub7gWmwdnl</p>
     </li>
     
 
-    <li class="tl-entry">
+    <li class="tl-entry is-hype">
       <span class="tl-date">May 5, 2024</span>
       <div class="tl-body">
+        <span class="tl-tag tag-hype">⚽ Hype</span>
         <p>Strong finish to the weekend with a 5-0 win over Stars White.  We end the regular season next weekend with CFC on Sunday. https://t.co/UOpIENsNK3</p>
         <figure class="tw-video"><video class="tw-media" controls preload="metadata" poster="media/1787248235762909580_0.jpg" playsinline><source src="media/1787248235762909580_0.mp4" type="video/mp4">Your browser cannot play this video.</video><a class="tw-source" href="https://x.com/MaddyWc14/status/1787248235762909580" target="_blank" rel="noopener">↗ open on X</a></figure>
       </div>
@@ -1638,6 +1348,7 @@ Next Stop #ECNLDALLAS 🤠💪 https://t.co/Ub7gWmwdnl</p>
     <li class="tl-entry">
       <span class="tl-date">May 12, 2024</span>
       <div class="tl-body">
+        
         <p>Game Day!
 ➡️CFC ECNL
 ⌚️12:00 PM
@@ -1649,18 +1360,20 @@ Next Stop #ECNLDALLAS 🤠💪 https://t.co/Ub7gWmwdnl</p>
     </li>
     
 
-    <li class="tl-entry">
+    <li class="tl-entry is-hype">
       <span class="tl-date">May 12, 2024</span>
       <div class="tl-body">
+        <span class="tl-tag tag-hype">⚽ Hype</span>
         <p>That’s a wrap on the regular season! Ended today’s game at CFC with a 0-0 draw and finished with a strong 10-1-3 record. Next challenge: National Playoffs in Seattle! Ready to battle it out! ⚽🛡️ #ECNL #NextStopNationals https://t.co/RMZpu3Rkdh</p>
         <a class="tw-photo-link" href="https://x.com/MaddyWc14/status/1789753008315637934" target="_blank" rel="noopener"><img class="tw-media" loading="lazy" src="media/1789753008315637934_0.jpg" alt=""></a>
       </div>
     </li>
     
 
-    <li class="tl-entry">
+    <li class="tl-entry is-hype">
       <span class="tl-date">May 19, 2024</span>
       <div class="tl-body">
+        <span class="tl-tag tag-hype">⚽ Hype</span>
         <p>Excited to showcase my defensive midfielder skills at the PDA NJ Showcase! Watch me with @WCFC08ECNL on 5/25 at 11:20 AM (Field #4) and 5/26 at 11:20 AM (Field #13). Excited to show what I’ve got! 💪
 @TheECNL @ECNLgirls @TopDrawerSoccer @TheSoccerWire @ImYouthSoccer @NcsaSoccer https://t.co/jiWef8qPl6</p>
         <a class="tw-photo-link" href="https://x.com/MaddyWc14/status/1792206358164525527" target="_blank" rel="noopener"><img class="tw-media" loading="lazy" src="media/1792206358164525527_0.jpg" alt=""></a>
@@ -1671,6 +1384,7 @@ Next Stop #ECNLDALLAS 🤠💪 https://t.co/Ub7gWmwdnl</p>
     <li class="tl-entry">
       <span class="tl-date">May 19, 2024</span>
       <div class="tl-body">
+        
         <p>2024 Highlight Videos 📽️:
 2024 ECNL Regular Season - https://t.co/vtvjfRFn0u
 2024 Jeff Cup - https://t.co/AGkA5gsTjC
@@ -1684,6 +1398,7 @@ Next Stop #ECNLDALLAS 🤠💪 https://t.co/Ub7gWmwdnl</p>
     <li class="tl-entry">
       <span class="tl-date">May 25, 2024</span>
       <div class="tl-body">
+        
         <p>Game Day!
 ➡️PDA BLUE
 ⌚️11:20 AM
@@ -1699,6 +1414,7 @@ Next Stop #ECNLDALLAS 🤠💪 https://t.co/Ub7gWmwdnl</p>
     <li class="tl-entry">
       <span class="tl-date">May 26, 2024</span>
       <div class="tl-body">
+        
         <p>Game Day!
 ➡️Matchfit
 ⌚️11:20 AM
@@ -1711,9 +1427,10 @@ Next Stop #ECNLDALLAS 🤠💪 https://t.co/Ub7gWmwdnl</p>
     </li>
     
 
-    <li class="tl-entry">
+    <li class="tl-entry is-highlight">
       <span class="tl-date">May 27, 2024</span>
       <div class="tl-body">
+        <span class="tl-tag tag-highlight">★ Highlight</span>
         <p>✈️Excited to be heading to ECNL North Carolina this coming weekend!
 
 Catch me in action:
@@ -1730,6 +1447,7 @@ Catch me in action:
     <li class="tl-entry">
       <span class="tl-date">May 31, 2024</span>
       <div class="tl-body">
+        
         <p>Game Day! ECNL NC 🌸🍃
 ➡️Arlington Soccer
 ⌚️4:00 PM
@@ -1740,9 +1458,10 @@ Catch me in action:
     </li>
     
 
-    <li class="tl-entry">
+    <li class="tl-entry is-hype">
       <span class="tl-date">May 31, 2024</span>
       <div class="tl-body">
+        <span class="tl-tag tag-hype">⚽ Hype</span>
         <p>3-2 Win https://t.co/LtxS3I3QtF</p>
         <figure class="tw-video"><video class="tw-media" controls preload="metadata" poster="media/1796664830738264232_0.jpg" playsinline><source src="media/1796664830738264232_0.mp4" type="video/mp4">Your browser cannot play this video.</video><a class="tw-source" href="https://x.com/MaddyWc14/status/1796664830738264232" target="_blank" rel="noopener">↗ open on X</a></figure>
       </div>
@@ -1752,6 +1471,7 @@ Catch me in action:
     <li class="tl-entry">
       <span class="tl-date">June 1, 2024</span>
       <div class="tl-body">
+        
         <p>Game Day! ECNL NC 🌸🍃
 ➡️ Highland FC
 ⌚️2:00 PM
@@ -1762,18 +1482,20 @@ Catch me in action:
     </li>
     
 
-    <li class="tl-entry">
+    <li class="tl-entry is-hype">
       <span class="tl-date">June 1, 2024</span>
       <div class="tl-body">
+        <span class="tl-tag tag-hype">⚽ Hype</span>
         <p>The numbers are in from Game 1 of #ECNLNC  98 schools from across the nation came out to watch @WCFC08ECNL  play! 🌟 Representing 77-D1, 2-D2, and 19-D3 colleges! 🥇 Top conferences: Big Ten, SEC, ACC, Patriot League, and MAC! 🏅 Top states: PA, NY, OH, VA, and MA! Excited for https://t.co/dxyCOh23zB</p>
         <figure class="tw-video"><video class="tw-media" controls preload="metadata" poster="media/1796927381078254016_0.jpg" playsinline><source src="media/1796927381078254016_0.mp4" type="video/mp4">Your browser cannot play this video.</video><a class="tw-source" href="https://x.com/MaddyWc14/status/1796927381078254016" target="_blank" rel="noopener">↗ open on X</a></figure>
       </div>
     </li>
     
 
-    <li class="tl-entry">
+    <li class="tl-entry is-hype">
       <span class="tl-date">June 1, 2024</span>
       <div class="tl-body">
+        <span class="tl-tag tag-hype">⚽ Hype</span>
         <p>6-0 Win Today https://t.co/PXhX8uhLMx</p>
         <figure class="tw-video"><video class="tw-media" controls preload="metadata" poster="media/1797002642448597109_0.jpg" playsinline><source src="media/1797002642448597109_0.mp4" type="video/mp4">Your browser cannot play this video.</video><a class="tw-source" href="https://x.com/MaddyWc14/status/1797002642448597109" target="_blank" rel="noopener">↗ open on X</a></figure>
       </div>
@@ -1783,6 +1505,7 @@ Catch me in action:
     <li class="tl-entry">
       <span class="tl-date">June 2, 2024</span>
       <div class="tl-body">
+        
         <p>Game Day! ECNL NC 🌸🍃
 ➡️ Challenge FC
 ⌚️9:50 AM
@@ -1793,18 +1516,20 @@ Catch me in action:
     </li>
     
 
-    <li class="tl-entry">
+    <li class="tl-entry is-hype">
       <span class="tl-date">June 2, 2024</span>
       <div class="tl-body">
+        <span class="tl-tag tag-hype">⚽ Hype</span>
         <p>Day three and another win 3-1.  Next stop National Playoffs. https://t.co/9cP2dtOsYX</p>
         <figure class="tw-video"><video class="tw-media" controls preload="metadata" poster="media/1797294337480417454_0.jpg" playsinline><source src="media/1797294337480417454_0.mp4" type="video/mp4">Your browser cannot play this video.</video><a class="tw-source" href="https://x.com/MaddyWc14/status/1797294337480417454" target="_blank" rel="noopener">↗ open on X</a></figure>
       </div>
     </li>
     
 
-    <li class="tl-entry">
+    <li class="tl-entry is-hype">
       <span class="tl-date">June 4, 2024</span>
       <div class="tl-body">
+        <span class="tl-tag tag-hype">⚽ Hype</span>
         <p>Thrilled by our undefeated run at ECNL NC! ⚽💪 @WCFC08ECNL crushed it with a 3-0 record. Huge thanks to the 122 schools&#x27; coaches who watched us. 🙏📚 Next up: National Playoffs! 🏆🚀 #ECNL #RoadToNationals @TheECNL @ECNLgirls @TopDrawerSoccer @TheSoccerWire @ImYouthSoccer https://t.co/Y2JYCGnrsE</p>
         <a class="tw-photo-link" href="https://x.com/MaddyWc14/status/1798085703693480257" target="_blank" rel="noopener"><img class="tw-media" loading="lazy" src="media/1798085703693480257_0.jpg" alt=""></a>
         <a class="tw-photo-link" href="https://x.com/MaddyWc14/status/1798085703693480257" target="_blank" rel="noopener"><img class="tw-media" loading="lazy" src="media/1798085703693480257_1.jpg" alt=""></a>
@@ -1817,24 +1542,27 @@ Catch me in action:
     <li class="tl-entry">
       <span class="tl-date">September 20, 2024</span>
       <div class="tl-body">
+        
         <p>I am beyond excited and blessed to announce my verbal commitment to play D1 soccer and further my education at @UBuffalo ! I want to thank my parents, coaches, teammates, friends, and family, who have been by my side throughout this journey. Thank you to @UBCoachBurke and the https://t.co/tH4sMgJM0K</p>
         <a class="tw-photo-link" href="https://x.com/MaddyWc14/status/1837263355985227814" target="_blank" rel="noopener"><img class="tw-media" loading="lazy" src="media/1837263355985227814_0.jpg" alt=""></a>
       </div>
     </li>
     
 
-    <li class="tl-entry">
+    <li class="tl-entry is-hype">
       <span class="tl-date">March 24, 2025</span>
       <div class="tl-body">
+        <span class="tl-tag tag-hype">⚽ Hype</span>
         <p>Had a great weekend @jeffersoncup enjoyed playing more at the attacking midfield position.  Here is my goal  from our 2-0 win against Bethesda on Saturday. https://t.co/XEf2esIuqg</p>
         <figure class="tw-video"><video class="tw-media" controls preload="metadata" poster="media/1904305482921103429_0.jpg" playsinline><source src="media/1904305482921103429_0.mp4" type="video/mp4">Your browser cannot play this video.</video><a class="tw-source" href="https://x.com/i/status/1904305482921103429" target="_blank" rel="noopener">↗ open on X</a></figure>
       </div>
     </li>
     
 
-    <li class="tl-entry">
+    <li class="tl-entry is-hype">
       <span class="tl-date">May 19, 2025</span>
       <div class="tl-body">
+        <span class="tl-tag tag-hype">⚽ Hype</span>
         <p>Had a great weekend playing with my @WCFC08ECNL team and winning our conference with an undefeated season.  Looking forward to @ECNLgirls National Playoffs 🕶️🌊☀️ https://t.co/yxRztIOsZH</p>
         <a class="tw-photo-link" href="https://x.com/i/status/1924401160246505765" target="_blank" rel="noopener"><img class="tw-media" loading="lazy" src="media/1924401160246505765_0.jpg" alt=""></a>
         <a class="tw-photo-link" href="https://x.com/i/status/1924401160246505765" target="_blank" rel="noopener"><img class="tw-media" loading="lazy" src="media/1924401160246505765_1.jpg" alt=""></a>
@@ -1847,15 +1575,17 @@ Catch me in action:
     <li class="tl-entry">
       <span class="tl-date">June 20, 2025</span>
       <div class="tl-body">
+        
         <p>https://t.co/fJjU0yjHSK</p>
         <a class="tw-photo-link" href="https://x.com/i/status/1935999733992202317" target="_blank" rel="noopener"><img class="tw-media" loading="lazy" src="media/1935999733992202317_0.jpg" alt=""></a>
       </div>
     </li>
     
 
-    <li class="tl-entry">
+    <li class="tl-entry is-hype">
       <span class="tl-date">June 27, 2025</span>
       <div class="tl-body">
+        <span class="tl-tag tag-hype">⚽ Hype</span>
         <p>Game 1 down 2-0 win. https://t.co/86wJI214SQ</p>
         <a class="tw-photo-link" href="https://x.com/i/status/1938411637192667617" target="_blank" rel="noopener"><img class="tw-media" loading="lazy" src="media/1938411637192667617_0.jpg" alt=""></a>
       </div>
@@ -1865,15 +1595,17 @@ Catch me in action:
     <li class="tl-entry">
       <span class="tl-date">June 30, 2025</span>
       <div class="tl-body">
+        
         <p>@ECNLgirls Round of 16 Tuesday! 🙌 https://t.co/hlmLnKlgNN</p>
         <a class="tw-photo-link" href="https://x.com/i/status/1939509533686280265" target="_blank" rel="noopener"><img class="tw-media" loading="lazy" src="media/1939509533686280265_0.jpg" alt=""></a>
       </div>
     </li>
     
 
-    <li class="tl-entry">
+    <li class="tl-entry is-hype">
       <span class="tl-date">June 30, 2025</span>
       <div class="tl-body">
+        <span class="tl-tag tag-hype">⚽ Hype</span>
         <p>📣 WE’RE IN THE ROUND OF 16! ⚽
 
 16 teams. One goal.
@@ -1896,23 +1628,21 @@ Next stop: VA
     <li class="tl-entry">
       <span class="tl-date">July 5, 2025</span>
       <div class="tl-body">
+        
         <p>My assist in our round of 16 3-2 loss against the Michigan Hawks.  Not the way we wanted to end our season, but we fought to the end! https://t.co/JIXLWxA0Qz</p>
         <figure class="tw-video"><video class="tw-media" controls preload="metadata" poster="media/1941478833347309919_0.jpg" playsinline><source src="media/1941478833347309919_0.mp4" type="video/mp4">Your browser cannot play this video.</video><a class="tw-source" href="https://x.com/i/status/1941478833347309919" target="_blank" rel="noopener">↗ open on X</a></figure>
       </div>
     </li>
     </ul></section>
+    <aside class="closing-quote">
+      <blockquote>
+        <p>Dream big, work hard, stay focused, and surround yourself with positive people who believe in you. Anything is possible.</p>
+        <footer>— Carli Lloyd</footer>
+      </blockquote>
+    </aside>
+    
   <footer class="colophon">
     World Class FC · 2023–2025 · Next stop: UB · Built with love · May 10, 2026
   </footer>
-  <aside class="audio-player" id="audioPlayer">
-    <div class="audio-toggle" onclick="document.getElementById('audioPlayer').classList.toggle('collapsed')">
-      <span class="audio-label">Closing Time · Semisonic</span>
-      <span class="audio-chev"></span>
-    </div>
-    <iframe allow="autoplay *; encrypted-media *; clipboard-write"
-            sandbox="allow-forms allow-popups allow-same-origin allow-scripts allow-storage-access-by-user-activation allow-top-navigation-by-user-activation"
-            src="https://embed.music.apple.com/us/album/closing-time/1443912082?i=1443912092"></iframe>
-  </aside>
-
 </body>
 </html>
